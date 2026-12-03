@@ -25,6 +25,19 @@ header p{margin:0;color:#5f5e58;font-size:15px}
 .pickerhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
 .pickerhead label{font-family:var(--head);font-weight:500;font-size:13px;color:#5f5e58;text-transform:uppercase;letter-spacing:.08em}
 .nav{display:flex;gap:8px;flex-wrap:wrap}
+/* Invisible hover tooltips must never create sideways scrolling. */
+html,body{overflow-x:clip}
+.burger{display:none}
+.viewmenu,.daynav{display:contents}
+/* Compact mode (set by script when all buttons no longer fit on one line):
+   Today / Prev / Next are hidden and the four section buttons move into a burger menu. */
+.nav{position:relative}
+.nav.compact .daynav{display:none}
+.nav.compact .burger{display:inline-block;font-size:16px;line-height:1;padding:6px 13px}
+.nav.compact .burger[aria-expanded="true"]{background:var(--dark);color:var(--light);border-color:var(--dark)}
+.nav.compact .viewmenu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:30;flex-direction:column;gap:6px;min-width:170px;padding:8px;background:var(--light);border:1px solid var(--mid);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.nav.compact .viewmenu.open{display:flex}
+.nav.compact .viewmenu .btn{text-align:left}
 .btn{font-family:var(--head);font-weight:500;font-size:13px;border:1px solid var(--mid);background:var(--light);color:var(--dark);padding:7px 14px;border-radius:999px;cursor:pointer}
 .btn:hover{border-color:var(--dark)}
 .btn.primary{background:var(--dark);color:var(--light);border-color:var(--dark)}
@@ -313,6 +326,10 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
   body{font-size:16.5px}
   .card>h2{font-size:25px}
   .block{padding:16px 15px 18px}
+  /* Hidden glossary tooltips can extend past a phone screen and cause sideways scrolling; clip them at the page edge. */
+}
+@media (max-width:900px){
+  abbr.rid::after{max-width:70vw;white-space:normal;width:max-content}
 }
 </style>
 </head>
@@ -326,14 +343,19 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
   <nav class="picker" aria-label="Choose a study day">
     <div class="pickerhead">
       <label>Study day</label>
-      <div class="nav">
-        <button class="btn" id="guideBtn" data-view-btn="guide" type="button">Exam guide</button>
-        <button class="btn" id="glossaryBtn" data-view-btn="glossary" type="button">Glossary</button>
-        <button class="btn" id="mapBtn" data-view-btn="map" type="button">Guide map</button>
-        <button class="btn" id="overviewBtn" data-view-btn="overview" type="button">Plan overview</button>
-        <button class="btn" id="todayBtn" type="button">Today</button>
-        <button class="btn" id="prevBtn" type="button" aria-label="Previous day">&larr; Prev</button>
-        <button class="btn" id="nextBtn" type="button" aria-label="Next day">Next &rarr;</button>
+      <div class="nav" id="nav">
+        <div class="viewmenu" id="viewmenu">
+          <button class="btn" id="guideBtn" data-view-btn="guide" type="button">Exam guide</button>
+          <button class="btn" id="glossaryBtn" data-view-btn="glossary" type="button">Glossary</button>
+          <button class="btn" id="mapBtn" data-view-btn="map" type="button">Guide map</button>
+          <button class="btn" id="overviewBtn" data-view-btn="overview" type="button">Plan overview</button>
+        </div>
+        <button class="btn burger" id="burgerBtn" type="button" aria-label="Menu: Exam guide, Glossary, Guide map, Plan overview" aria-expanded="false" aria-controls="viewmenu">&#9776;</button>
+        <div class="daynav" id="daynav">
+          <button class="btn" id="todayBtn" type="button">Today</button>
+          <button class="btn" id="prevBtn" type="button" aria-label="Previous day">&larr; Prev</button>
+          <button class="btn" id="nextBtn" type="button" aria-label="Next day">Next &rarr;</button>
+        </div>
       </div>
     </div>
     <div class="days" id="days" role="tablist"></div>
@@ -486,7 +508,24 @@ function updateGuide(){
 }
 document.addEventListener("input",e=>{ if(e.target.id==="gdSearch") updateGuide(); });
 document.addEventListener("keydown",e=>{ if(e.target.id==="gdSearch" && e.key==="Escape"){ e.target.value=""; updateGuide(); } });
+function setMenu(open){ $("viewmenu").classList.toggle("open",open); $("burgerBtn").setAttribute("aria-expanded",String(open)); }
+/* Show all 7 buttons when they fit on one line; otherwise go compact (burger menu, no Today/Prev/Next). */
+function layoutNav(){
+  const nav=$("nav"); nav.classList.remove("compact"); setMenu(false);
+  const btns=[...nav.querySelectorAll(".btn")].filter(b=>b.id!=="burgerBtn");
+  const tops=new Set(btns.map(b=>b.offsetTop));
+  if(tops.size>1) nav.classList.add("compact");
+}
+function initNav(){
+  layoutNav();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layoutNav);
+  if(window.ResizeObserver){ let lw=0; new ResizeObserver(en=>{ const w=Math.round(en[0].contentRect.width); if(w!==lw){ lw=w; layoutNav(); } }).observe(document.querySelector(".wrap")); }
+  else window.addEventListener("resize",layoutNav);
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && $("viewmenu").classList.contains("open")){ setMenu(false); $("burgerBtn").focus(); } });
 document.addEventListener("click",e=>{
+  if(e.target.closest("#burgerBtn")){ setMenu(!$("viewmenu").classList.contains("open")); return; }
+  if(e.target.closest("#viewmenu button") || !e.target.closest("#viewmenu")) setMenu(false);
   const j=e.target.closest("[data-gjump]");
   if(j){ e.preventDefault(); const t=document.getElementById(j.dataset.gjump); if(t){ if(t.hidden){ $("gdSearch").value=""; updateGuide(); } t.scrollIntoView({behavior:"smooth",block:"start"}); } return; }
   const b=e.target.closest("[data-back]");
@@ -931,6 +970,7 @@ renderGlossary();
   if(start==null||idxOf(start)<0) start=PLAN[0].d;
   select(start,false);
   const h=location.hash.slice(1); if(VIEWS.includes(h)) showView(h,{noScroll:false});
+  initNav();
 })();
 </script>
 </body>
