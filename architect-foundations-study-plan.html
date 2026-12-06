@@ -53,7 +53,7 @@ html,body{overflow-x:clip}
 .day:hover{border-color:var(--mid)}
 .day.sel{background:var(--dark);border-color:var(--dark);color:var(--light)}
 .day.sel small{color:var(--mid)}
-.day.sel i{background:#3a3a37}
+.day.sel i{background:var(--orange)}
 .day.today::after{content:"today";display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-top:2px}
 .day.exam b{color:var(--orange)}
 
@@ -110,7 +110,7 @@ html,body{overflow-x:clip}
 .block li::marker{color:var(--orange)}
 .block ol li::marker{font-family:var(--head);font-weight:600;color:var(--orange)}
 .block p{margin:8px 0}
-code,.mono{font-family:var(--mono);font-size:.84em;background:var(--pale);padding:1px 5px;border-radius:5px;word-break:break-word}
+code,.mono{font-family:var(--mono);font-size:.84em;background:var(--pale);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 table.facts{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px;line-height:1.45}
 table.facts th,table.facts td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--pale);vertical-align:top}
 table.facts th{font-family:var(--head);font-weight:500;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#6f6d66;width:34%}
@@ -208,7 +208,7 @@ abbr.rid:hover::after,abbr.rid:focus::after{opacity:1}
 .tblwrap{overflow-x:auto;margin:10px 0;border:1px solid var(--pale);border-radius:12px}
 table.otbl{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45;min-width:520px}
 table.otbl th{font-family:var(--head);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#6f6d66;text-align:left;padding:8px 10px;border-bottom:1px solid var(--pale);background:#fcfbf8}
-table.otbl td{padding:8px 10px;border-bottom:1px solid var(--pale);vertical-align:top;word-break:break-word}
+table.otbl td{padding:8px 10px;border-bottom:1px solid var(--pale);vertical-align:top;overflow-wrap:anywhere}
 table.otbl tr:last-child td{border-bottom:0}
 table.otbl td:first-child{white-space:nowrap;word-break:normal}
 .ovs a{color:#2f5b86;word-break:break-all}
@@ -262,10 +262,10 @@ details.more[open]>summary::before{content:"\2212 "}
 .gl table.otbl td:first-child{white-space:normal}
 .gl-empty{padding:18px;text-align:center;color:#6f6d66;font-family:var(--head)}
 /* Separate views opened from the top buttons */
-.view{margin-top:22px;border:1px solid var(--pale);border-radius:14px;background:#fff;scroll-margin-top:150px}
+.view{margin-top:22px;padding:0 22px 22px;border:1px solid var(--pale);border-radius:14px;background:#fff;scroll-margin-top:150px}
 .view.map{margin-top:22px}
-.vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:18px 22px 8px;flex-wrap:wrap}
-.vhead h2{font-family:var(--head);font-weight:600;font-size:23px;margin:0;letter-spacing:-.01em}
+.vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 0 10px;flex-wrap:wrap}
+.vhead h2{font-family:var(--head);font-weight:600;font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
 .vhead p{margin:3px 0 0;color:#5f5e58;font-size:15px;max-width:560px}
 body:not([data-pane="day"]) .day.sel{background:#fff;border-color:var(--pale);color:var(--dark)}
 body:not([data-pane="day"]) .day.sel small{color:#6f6d66}
@@ -337,9 +337,6 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
 }
 
 .view[hidden]{display:none}
-.vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:26px 0 10px}
-.vhead h2{font-family:var(--head);font-weight:600;font-size:22px;margin:0 0 4px}
-.vhead p{margin:0;color:#5f5e58;font-size:15px}
 .kicker-line{font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin:0 0 4px}
 .dayhead{margin-top:22px}
 .dayhead h2{font-family:var(--head);font-weight:600;font-size:26px;margin:4px 0 2px;letter-spacing:-.015em}
@@ -353,9 +350,20 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
 .answer p{margin:0}
 .pagerrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
 .exambadge{font-family:var(--head);font-weight:600;color:var(--orange)}
+/* Layout polish */
+.picker{box-shadow:0 10px 12px -12px rgba(20,20,19,.4)}
+.view .ov{background:#fcfbf8}
+#view-map table.facts th{width:auto}
+#view-map table.facts th:first-child,#view-map table.facts td:first-child,#view-map table.facts th:last-child,#view-map table.facts td:last-child{width:1%;white-space:nowrap}
+#view-map table.facts td{vertical-align:middle}
+#view-map .mapwrap{overflow-x:auto}
+#view-map table.facts td button{all:unset;cursor:pointer;font-family:var(--head);font-weight:600;font-size:14px;border-bottom:1.5px solid var(--orange)}
+#view-map table.facts td button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+#view-ov table.facts td:last-child{white-space:nowrap;color:#4a4943}
+@media (max-width:560px){.view{padding:0 14px 16px}.vhead{padding-top:20px}}
 </style>
 </head>
-<body>
+<body data-pane="day">
 <div class="wrap">
   <header>
     <h1><span class="mark"></span>Claude Certified Architect Foundations: study days</h1>
@@ -366,9 +374,12 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
     <div class="pickerhead">
       <label>Study day</label>
       <div class="nav">
-        <button class="btn primary" id="viewDay" data-view="day" type="button">Study day</button>
-        <button class="btn" id="viewMap" data-view="map" type="button">Plan map</button>
-        <button class="btn" id="viewOv" data-view="ov" type="button">Overview</button>
+        <button class="btn burger" type="button" aria-expanded="false" aria-controls="viewmenu">Menu &#9776;</button>
+        <div class="viewmenu" id="viewmenu">
+          <button class="btn primary" id="viewDay" data-view="day" type="button">Study day</button>
+          <button class="btn" id="viewMap" data-view="map" type="button">Plan map</button>
+          <button class="btn" id="viewOv" data-view="ov" type="button">Overview</button>
+        </div>
       </div>
     </div>
     <div class="days" id="days" role="tablist">
@@ -1183,6 +1194,7 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
   }
 
   function showView(v) {
+    document.body.setAttribute('data-pane', v);
     document.getElementById('view-day').hidden = v !== 'day';
     document.getElementById('view-map').hidden = v !== 'map';
     document.getElementById('view-ov').hidden = v !== 'ov';
@@ -1203,6 +1215,35 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
   document.querySelectorAll('[data-view]').forEach(function(b) {
     if (b.classList.contains('btn') && !b.closest('.nav')) b.addEventListener('click', function() { showView(b.getAttribute('data-view')); showDay(current); });
   });
+  // Compact nav: when the label and section buttons no longer fit on one line, fold them into the Menu button.
+  (function() {
+    var nav = document.querySelector('.nav');
+    var burger = nav.querySelector('.burger');
+    var menu = nav.querySelector('.viewmenu');
+    var head = document.querySelector('.pickerhead');
+    var lab = head.querySelector('label');
+    function closeMenu() {
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+    function fit() {
+      nav.classList.remove('compact');
+      var btns = [].slice.call(menu.querySelectorAll('.btn'));
+      var w = btns.reduce(function(s, b) { return s + b.offsetWidth; }, 0) + 8 * (btns.length - 1);
+      if (lab.offsetWidth + 12 + w > head.clientWidth) nav.classList.add('compact');
+      closeMenu();
+    }
+    burger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    menu.addEventListener('click', closeMenu);
+    document.addEventListener('click', function(e) { if (!nav.contains(e.target)) closeMenu(); });
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+
   document.querySelectorAll('[data-go]').forEach(function(b) {
     b.addEventListener('click', function() { showView('day'); showDay(+b.getAttribute('data-go')); window.scrollTo(0, 0); });
   });
