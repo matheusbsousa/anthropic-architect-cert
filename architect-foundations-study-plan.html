@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Certified Architect Foundations: study days (Dec 7 to Dec 19)</title>
+<style>
+:root{
+  --dark:#141413; --light:#FAF9F5; --mid:#B0AEA5; --pale:#E8E6DC;
+  --orange:#D97757; --blue:#6A9BCC; --green:#788C5D;
+  --head:Poppins,"Helvetica Neue",Arial,sans-serif;
+  --body:Lora,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--light);color:var(--dark);font-family:var(--body);font-size:17.5px;line-height:1.62}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:30px 20px 80px}
+header h1{font-family:var(--head);font-weight:600;font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
+header p{margin:0;color:#5f5e58;font-size:15px}
+.mark{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--orange);margin-right:10px;vertical-align:middle}
+
+.picker{position:sticky;top:0;z-index:5;background:var(--light);padding:16px 0 12px;margin-top:10px;border-bottom:1px solid var(--pale)}
+.pickerhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.pickerhead label{font-family:var(--head);font-weight:500;font-size:13px;color:#5f5e58;text-transform:uppercase;letter-spacing:.08em}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+/* Invisible hover tooltips must never create sideways scrolling. */
+html,body{overflow-x:clip}
+.burger{display:none}
+.viewmenu,.daynav{display:contents}
+/* Compact mode (set by script when all buttons no longer fit on one line):
+   Today / Prev / Next are hidden and the four section buttons move into a burger menu. */
+.nav{position:relative}
+.nav.compact .daynav{display:none}
+.nav.compact .burger{display:inline-block;font-size:16px;line-height:1;padding:6px 13px}
+.nav.compact .burger[aria-expanded="true"]{background:var(--dark);color:var(--light);border-color:var(--dark)}
+.nav.compact .viewmenu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:30;flex-direction:column;gap:6px;min-width:170px;padding:8px;background:var(--light);border:1px solid var(--mid);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.nav.compact .viewmenu.open{display:flex}
+.nav.compact .viewmenu .btn{text-align:left}
+.btn{font-family:var(--head);font-weight:500;font-size:13px;border:1px solid var(--mid);background:var(--light);color:var(--dark);padding:7px 14px;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--dark)}
+.btn.primary{background:var(--dark);color:var(--light);border-color:var(--dark)}
+.btn.primary:hover{background:#2b2b29}
+.btn:focus-visible,.day:focus-visible,.opt:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.btn:disabled{opacity:.35;cursor:default}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.day{flex:0 0 auto;min-width:66px;border:1px solid var(--pale);background:#fff;border-radius:12px;padding:8px 10px 7px;cursor:pointer;text-align:center;font-family:var(--head);color:var(--dark)}
+.day small{display:block;font-size:11px;font-weight:500;color:#6f6d66;text-transform:uppercase;letter-spacing:.06em}
+.day b{display:block;font-size:18px;font-weight:600;line-height:1.2}
+.day i{display:block;height:3px;border-radius:2px;margin-top:6px;background:var(--pale);position:relative;overflow:hidden}
+.day i span{position:absolute;inset:0 auto 0 0;background:var(--green);width:0}
+.day:hover{border-color:var(--mid)}
+.day.sel{background:var(--dark);border-color:var(--dark);color:var(--light)}
+.day.sel small{color:var(--mid)}
+.day.sel i{background:#3a3a37}
+.day.today::after{content:"today";display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-top:2px}
+.day.exam b{color:var(--orange)}
+
+.map{margin-top:14px;border:1px solid var(--pale);border-radius:14px;background:#fff}
+.map summary{cursor:pointer;font-family:var(--head);font-weight:500;font-size:14px;padding:12px 16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.map summary::-webkit-details-marker{display:none}
+.map summary::after{content:"+";font-size:18px;color:var(--orange)}
+.map[open] summary::after{content:"\2212"}
+.mapwrap{padding:0 8px 12px;overflow-x:auto}
+.map table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.4}
+.map th{font-family:var(--head);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:#6f6d66;text-align:left;padding:8px 10px;border-bottom:1px solid var(--pale)}
+.map td{padding:8px 10px;border-bottom:1px solid var(--pale);vertical-align:top}
+.map tr:last-child td{border-bottom:0}
+.map td button{all:unset;cursor:pointer;font-family:var(--head);font-weight:600;border-bottom:1.5px solid var(--orange)}
+.map td button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.map tr.cur td{background:#faf1ec}
+
+.card{margin-top:26px}
+.eyebrow{font-family:var(--head);font-weight:500;font-size:13px;color:var(--orange);text-transform:uppercase;letter-spacing:.09em}
+.card>h2{font-family:var(--head);font-weight:600;font-size:30px;line-height:1.2;margin:6px 0 10px;letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.chip{font-family:var(--head);font-weight:500;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--pale);background:#fff;color:#3b3a36}
+.chip.d1{background:var(--orange);border-color:var(--orange);color:#fff}
+.chip.d2{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.d3{background:var(--green);border-color:var(--green);color:#fff}
+.chip.d4{background:var(--dark);border-color:var(--dark);color:var(--light)}
+.chip.d5{background:var(--mid);border-color:var(--mid);color:var(--dark)}
+.chip.neutral{background:var(--pale);border-color:var(--pale)}
+.focus{color:#4a4943;margin:10px 0 0}
+.optional{margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--mid);background:#fff;border-radius:0 10px 10px 0;font-size:15.5px}
+.optional b{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6f6d66;margin-right:8px}
+
+.section{margin-top:34px}
+.section>h3{font-family:var(--head);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+.section>h3 span{font-weight:500;color:#6f6d66;text-transform:none;letter-spacing:0;font-size:13px}
+.secnote{margin:0 0 14px;color:#5f5e58;font-size:15px}
+
+.block{background:#fff;border:1px solid var(--pale);border-radius:16px;padding:20px 22px 22px;margin-top:14px}
+.block.done{background:#f7f6f1}
+.bhead{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-bottom:6px}
+.check{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1.5px solid var(--mid);border-radius:8px;background:#fff;cursor:pointer;margin:3px 0 0;display:grid;place-content:center}
+.check::after{content:"";width:12px;height:6px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .12s}
+.check:checked{background:var(--green);border-color:var(--green)}
+.check:checked::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.check:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.bhead .kicker{font-family:var(--head);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.bhead h4{font-family:var(--head);font-weight:600;font-size:19.5px;line-height:1.3;margin:2px 0 0;letter-spacing:-.01em}
+.bhead .donehint{font-family:var(--head);font-size:12px;color:#6f6d66;margin-top:4px}
+.domainbanner{margin:0 0 4px;padding:10px 14px;border-radius:10px;background:var(--pale);font-size:14.5px;line-height:1.45}
+.domainbanner b{font-family:var(--head);font-weight:600}
+.sub{font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin:20px 0 6px;color:#3b3a36}
+.block ul,.block ol{margin:6px 0 0;padding-left:22px}
+.block li{margin:7px 0;padding-left:2px}
+.block li::marker{color:var(--orange)}
+.block ol li::marker{font-family:var(--head);font-weight:600;color:var(--orange)}
+.block p{margin:8px 0}
+code,.mono{font-family:var(--mono);font-size:.84em;background:var(--pale);padding:1px 5px;border-radius:5px;word-break:break-word}
+table.facts{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px;line-height:1.45}
+table.facts th,table.facts td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--pale);vertical-align:top}
+table.facts th{font-family:var(--head);font-weight:500;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#6f6d66;width:34%}
+table.facts th.wide{width:auto;text-transform:none;letter-spacing:0;font-size:16px;font-weight:500;color:var(--dark);font-family:var(--body)}
+table.facts tr:last-child td,table.facts tr:last-child th{border-bottom:0}
+.wbar{display:inline-block;height:8px;border-radius:99px;background:var(--orange);vertical-align:middle;margin-right:8px}
+.scen{margin-top:16px;padding-top:16px;border-top:1px solid var(--pale)}
+.scen:first-of-type{border-top:0;padding-top:4px}
+.scen h5{font-family:var(--head);font-weight:600;font-size:16px;margin:0 0 4px}
+.scen .prim{font-size:15px;color:#4a4943}
+.scen .prim b{font-family:var(--head);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#3b3a36}
+
+details.dd{margin-top:10px;border:1px solid var(--pale);border-radius:12px;background:#fcfbf8}
+details.dd>summary{cursor:pointer;font-family:var(--head);font-weight:500;font-size:14.5px;padding:10px 14px;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.dd>summary::-webkit-details-marker{display:none}
+details.dd>summary::before{content:"+";color:var(--orange);font-weight:600}
+details.dd[open]>summary::before{content:"\2212"}
+details.dd>.in{padding:2px 16px 14px}
+details.dd .tsid{font-weight:600;color:var(--orange)}
+
+.q .stem{margin:8px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:10px 12px;border:1px solid var(--pale);border-radius:12px;background:#fff;font-size:16.5px;line-height:1.5}
+.opt:hover{border-color:var(--mid)}
+.opt .lt{font-family:var(--head);font-weight:600;color:#6f6d66}
+.opt.sel{border-color:var(--dark);box-shadow:inset 0 0 0 1px var(--dark)}
+.opt.correct{background:rgba(120,140,93,.16);border-color:var(--green);box-shadow:none}
+.opt.correct .lt{color:#44532f}
+.opt.wrong{background:rgba(217,119,87,.12);border-color:var(--orange);box-shadow:none}
+.opt.wrong .lt{color:var(--orange)}
+.reveal{margin-top:14px}
+.answer{margin-top:14px;padding:14px 16px;border-radius:12px;background:#f1f4ec;border:1px solid #d2dbc3}
+.answer .ah{font-family:var(--head);font-weight:600;font-size:14px;margin-bottom:6px;color:#44532f}
+.answer p{margin:6px 0}
+.qmeta{font-family:var(--head);font-size:12px;color:#6f6d66;margin-top:2px}
+.recallhint{color:#4a4943}
+
+.progress{margin-top:30px;display:flex;align-items:center;gap:14px;font-family:var(--head);font-size:13px;font-weight:500;color:#5f5e58}
+.bar{flex:1;height:8px;background:var(--pale);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--orange);transition:width .2s}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--pale);font-size:13.5px;color:#6f6d66;line-height:1.5}
+.reset{background:none;border:0;color:#6f6d66;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+
+.pitem{margin:10px 0;padding:14px 16px;border:1px solid var(--pale);border-left:5px solid var(--mid);border-radius:12px;background:#fff}
+.pitem.core{border-left-color:var(--orange)}
+.pitem.stretch{border-left-color:var(--blue);border-left-style:dashed;background:#f8fafc}
+.pitem.done{background:#f7f6f1}
+.pitem.done .pbody{opacity:.78}
+.prow{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.pbody p{margin:0 0 6px}
+.pbody p:last-child{margin-bottom:0}
+.pbody .lab{font-family:var(--head);font-weight:600}
+.tag{font-family:var(--head);font-weight:600;font-size:.78em;letter-spacing:.02em;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.tag.core{background:var(--orange);color:#fff}
+.tag.stretch{background:#e6eef7;color:#2f5b86;border:1px solid var(--blue)}
+.tag.time{background:var(--pale);color:#3b3a36;font-weight:500}
+.pbody .lab .tag{margin:0 1px}
+.prompts{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:6px}
+.prompts li{margin:0;padding:0}
+.subl{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;cursor:pointer;padding:6px 10px;border-radius:10px;background:#fcfbf8;border:1px solid var(--pale)}
+.subl .num{font-family:var(--head);font-weight:600;color:var(--orange)}
+.check.sm{width:20px;height:20px;border-radius:6px;margin-top:4px}
+.check.sm::after{width:10px;height:5px;border-width:2px}
+.pnote{background:var(--pale);padding:8px 12px;border-radius:10px;font-size:15.5px}
+.legend{margin:10px 0 0;font-size:14px;color:#4a4943;line-height:1.7}
+.legend b{font-family:var(--head);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#6f6d66;margin-right:6px}
+.legend span{display:inline-block;margin-right:12px;white-space:nowrap}
+.legend span i{font-style:normal;font-family:var(--head);font-weight:600;color:var(--orange)}
+.key{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:#5f5e58;margin:6px 0 2px}
+abbr.rid{text-decoration:underline dotted var(--orange);text-underline-offset:3px;cursor:help;position:relative;font-family:var(--head);font-weight:600;font-size:.9em}
+abbr.rid::after{content:attr(data-name);position:absolute;left:0;bottom:calc(100% + 6px);background:var(--dark);color:var(--light);padding:5px 9px;border-radius:8px;font:500 12.5px/1.3 var(--head);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:20;max-width:80vw;overflow:hidden;text-overflow:ellipsis}
+abbr.rid:hover::after,abbr.rid:focus::after{opacity:1}
+.guidehead{margin-top:40px;padding-top:22px;border-top:2px solid var(--pale)}
+.guidehead h2{font-family:var(--head);font-weight:600;font-size:21px;margin:0 0 2px}
+.guidehead p{margin:0;color:#5f5e58;font-size:15px}
+.ov{margin-top:14px;border:1px solid var(--pale);border-radius:14px;background:#fff}
+.ov>summary{cursor:pointer;font-family:var(--head);font-weight:600;font-size:15px;padding:13px 16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.ov>summary::-webkit-details-marker{display:none}
+.ov>summary::after{content:"+";font-size:20px;color:var(--orange)}
+.ov[open]>summary::after{content:"\2212"}
+.ovbody{padding:0 20px 22px;font-size:16.5px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.jump a{font-family:var(--head);font-size:12.5px;font-weight:500;text-decoration:none;border:1px solid var(--mid);border-radius:999px;padding:4px 11px}
+.jump a:hover{border-color:var(--dark)}
+.ovs{margin-top:26px;padding-top:6px}
+.ovs h3{font-family:var(--head);font-weight:600;font-size:19px;margin:0 0 6px;border-bottom:2px solid var(--orange);display:inline-block;padding-bottom:3px}
+.ovs h4.ovh{font-family:var(--head);font-weight:600;font-size:15px;margin:18px 0 4px}
+.ovs p{margin:8px 0}
+.ovl{padding-left:22px;margin:6px 0}
+.ovl li{margin:6px 0}
+.ovl li::marker{color:var(--orange)}
+.ovl li.cl{list-style:none;margin-left:-22px}
+.ovl li.cl label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;cursor:pointer;padding:3px 0}
+.tblwrap{overflow-x:auto;margin:10px 0;border:1px solid var(--pale);border-radius:12px}
+table.otbl{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45;min-width:520px}
+table.otbl th{font-family:var(--head);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#6f6d66;text-align:left;padding:8px 10px;border-bottom:1px solid var(--pale);background:#fcfbf8}
+table.otbl td{padding:8px 10px;border-bottom:1px solid var(--pale);vertical-align:top;word-break:break-word}
+table.otbl tr:last-child td{border-bottom:0}
+table.otbl td:first-child{white-space:nowrap;word-break:normal}
+.ovs a{color:#2f5b86;word-break:break-all}
+.ovnote{color:#5f5e58;font-size:15px}
+
+.gl-search{display:flex;gap:10px;align-items:center;margin:4px 0 8px}
+.gl-search input{flex:1;font:inherit;font-family:var(--head);font-size:15px;padding:11px 16px;border:1.5px solid var(--mid);border-radius:999px;background:#fff;color:var(--dark)}
+.gl-search input:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
+.gl-count{font-family:var(--head);font-size:13px;color:#6f6d66;margin:0 0 6px}
+.gl-note{font-size:14px;color:#5f5e58;margin:6px 0 4px}
+.gl-h{font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 8px;color:#3b3a36;display:flex;gap:10px;align-items:baseline}
+.gl-h span{font-weight:500;letter-spacing:0;text-transform:none;color:#6f6d66;font-size:13px}
+details.qa{border:1px solid var(--pale);border-left:5px solid var(--orange);border-radius:12px;background:#fff;margin:10px 0}
+details.qa>summary{cursor:pointer;font-family:var(--head);font-weight:600;font-size:16.5px;line-height:1.35;padding:13px 16px;list-style:none;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::after{content:"+";color:var(--orange);font-size:20px;line-height:1}
+details.qa[open]>summary::after{content:"\2212"}
+.qa-in{padding:0 18px 16px}
+.short{background:#faf1ec;border-radius:10px;padding:11px 14px;margin:2px 0 10px;font-size:17px}
+.short b{font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-right:6px}
+details.more{margin-top:8px}
+details.more>summary{cursor:pointer;font-family:var(--head);font-weight:500;font-size:14px;color:#3b3a36;padding:6px 0;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+ ";color:var(--orange);font-weight:600}
+details.more[open]>summary::before{content:"\2212 "}
+.qa-in h5{font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 4px;color:#3b3a36}
+.qa-in p{margin:6px 0}
+.qa-in ul,.qa-in ol{margin:4px 0;padding-left:22px}
+.qa-in li{margin:6px 0}
+.qa-in li::marker{color:var(--orange)}
+.unc{background:#fff8e6;border:1px solid #ecd9a0;border-radius:10px;padding:9px 12px;font-size:15.5px;margin-top:14px}
+.ubadge{font-family:var(--head);font-weight:600;font-size:11px;letter-spacing:.07em;text-transform:uppercase;background:#e7c24d;color:var(--dark);padding:2px 8px;border-radius:999px;margin-right:6px}
+.gl-alpha{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.gl-alpha button{all:unset;cursor:pointer;font-family:var(--head);font-weight:600;font-size:13px;width:30px;height:30px;border:1px solid var(--mid);border-radius:8px;display:grid;place-items:center;box-sizing:border-box}
+.gl-alpha button:hover{border-color:var(--dark)}
+.gl-alpha button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.gl-alpha button.off{opacity:.3;pointer-events:none}
+.gletter>h4{font-family:var(--head);font-weight:600;font-size:22px;color:var(--orange);margin:22px 0 4px;border-bottom:1px solid var(--pale)}
+.gterm{padding:12px 14px;margin:8px 0;border:1px solid var(--pale);border-radius:12px;background:#fff;scroll-margin-top:150px}
+.gterm.flash{box-shadow:0 0 0 3px var(--orange);transition:box-shadow .3s}
+.gterm h5,.gterm .tn{font-family:var(--head);font-weight:600;font-size:16.5px;margin:0}
+.gterm .aka{font-family:var(--head);font-weight:400;font-size:12.5px;color:#6f6d66;margin-left:8px}
+.gterm p{margin:5px 0 0;font-size:16px;line-height:1.5}
+.gterm .ex b,.gterm .pl b,.gterm .see b{font-family:var(--head);font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#6f6d66;margin-right:6px}
+.gterm .pl button{all:unset;cursor:pointer;font-family:var(--head);font-weight:600;font-size:12.5px;padding:2px 9px;margin:0 4px 0 0;border-radius:999px;background:var(--pale);box-sizing:border-box}
+.gterm .pl button:hover{background:var(--orange);color:#fff}
+.gterm .pl button:focus-visible,.gl a.tl:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.gl a.tl{color:#9a4a2f;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;font-weight:500}
+.gl a.tl:hover{text-decoration-style:solid}
+.gl table.otbl{min-width:0}
+.gl table.otbl td:first-child{white-space:normal}
+.gl-empty{padding:18px;text-align:center;color:#6f6d66;font-family:var(--head)}
+/* Separate views opened from the top buttons */
+.view{margin-top:22px;border:1px solid var(--pale);border-radius:14px;background:#fff;scroll-margin-top:150px}
+.view.map{margin-top:22px}
+.vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:18px 22px 8px;flex-wrap:wrap}
+.vhead h2{font-family:var(--head);font-weight:600;font-size:23px;margin:0;letter-spacing:-.01em}
+.vhead p{margin:3px 0 0;color:#5f5e58;font-size:15px;max-width:560px}
+body:not([data-pane="day"]) .day.sel{background:#fff;border-color:var(--pale);color:var(--dark)}
+body:not([data-pane="day"]) .day.sel small{color:#6f6d66}
+body:not([data-pane="day"]) .day.sel i{background:var(--pale)}
+.ovs{scroll-margin-top:170px}
+.gsec{scroll-margin-top:170px}
+.gdhead{margin:2px 0 6px}
+.gdhead .gtitle{font-family:var(--head);font-weight:600;font-size:21px;margin:4px 0 2px}
+.gdhead p{margin:2px 0;color:#5f5e58;font-size:15px}
+.gwarn{background:#fff8e6;border:1px solid #ecd9a0;border-radius:10px;padding:9px 12px;font-size:15.5px;margin:10px 0}
+.gitem{margin:12px 0;padding:12px 14px;border:1px solid var(--pale);border-radius:12px;background:#fcfbf8}
+.gitem h4.ovh{margin-top:0}
+.gitem h5{font-family:var(--head);font-weight:600;font-size:16px;margin:0 0 4px;line-height:1.35}
+.gitem h5 .tsid{color:var(--orange);margin-right:6px}
+.gitem .sub{margin-top:12px}
+.gitem p{margin:6px 0}
+.gq .qmeta{font-family:var(--head);font-size:12.5px;color:#6f6d66;text-transform:uppercase;letter-spacing:.07em}
+.gq ol.qopts{list-style:upper-alpha;margin:8px 0;padding-left:26px}
+.gq ol.qopts li{margin:5px 0}
+details.gwrap{border:1px solid var(--pale);border-radius:12px;background:#fcfbf8;margin-top:8px}
+details.gwrap>summary{cursor:pointer;font-family:var(--head);font-weight:500;font-size:14.5px;padding:10px 14px;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.gwrap>summary::-webkit-details-marker{display:none}
+details.gwrap>summary::before{content:"+";color:var(--orange);font-weight:600}
+details.gwrap[open]>summary::before{content:"\2212"}
+details.gwrap>.in{padding:2px 14px 14px}
+.ovbody a.ext{color:#2f5b86;overflow-wrap:anywhere}
+/* Plain-language explanations */
+.plain{margin-top:34px;background:#eef3f8;border:1px solid #cfdcea;border-radius:16px;padding:18px 22px 20px}
+.plain h3{font-family:var(--head);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;color:#2f5b86}
+.plain p{margin:8px 0}
+.plain .needs{background:#fff;border-radius:10px;padding:8px 12px;font-size:15.5px;margin-top:10px}
+.plain .needs b{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#6f6d66;margin-right:6px}
+.plain .wordrow{margin-top:12px;font-size:15px}
+.plain .wordrow b{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#6f6d66;margin-right:8px}
+.plain .wordrow a.tl{display:inline-block;margin:2px 10px 2px 0}
+details.expl{margin:6px 0 18px 36px;border:1px solid #cfdcea;border-left:5px solid var(--blue);border-radius:12px;background:#f7fafd}
+details.expl>summary{cursor:pointer;font-family:var(--head);font-weight:600;font-size:14.5px;padding:10px 14px;list-style:none;display:flex;gap:10px;align-items:baseline;color:#2f5b86}
+details.expl>summary::-webkit-details-marker{display:none}
+details.expl>summary::before{content:"+";color:var(--orange);font-weight:600}
+details.expl[open]>summary::before{content:"\2212"}
+details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
+.ein{padding:0 18px 16px;font-size:16.5px}
+.ein p{margin:6px 0}
+.ein .eh{font-family:var(--head);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#2f5b86;margin:18px 0 4px}
+.ein ol,.ein ul{margin:6px 0;padding-left:24px}
+.ein li{margin:8px 0}
+.ein li::marker{color:var(--orange);font-family:var(--head);font-weight:600}
+.ein .ecap{font-family:var(--head);font-weight:500;font-size:13px;color:#4a4943;margin:12px 0 4px}
+.ein pre{margin:0;background:var(--dark);color:#f1efe7;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+.ein pre code{background:none;padding:0;color:inherit;font-size:inherit;word-break:normal}
+.ein .langtabs{display:flex;gap:6px;margin:0 0 6px}
+.ein .ltab{font-family:var(--head);font-weight:500;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid var(--mid);background:#fff;color:#3b3a36;cursor:pointer}
+.ein .ltab[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:var(--light)}
+.ein .lpane[hidden]{display:none}
+.ein .edone{margin-top:16px;background:rgba(120,140,93,.16);border:1px solid var(--green);border-radius:10px;padding:9px 13px;font-size:15.5px}
+.ein .edone b{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#44532f;margin-right:6px}
+.ein details.more{margin-top:12px}
+.ein a.tl,.plain a.tl{color:#9a4a2f;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;font-weight:500}
+.ein a.ext,.plain a.ext{color:#2f5b86;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+@media (max-width:560px){ details.expl{margin-left:0} }
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .card>h2{font-size:25px}
+  .block{padding:16px 15px 18px}
+  /* Hidden glossary tooltips can extend past a phone screen and cause sideways scrolling; clip them at the page edge. */
+}
+@media (max-width:900px){
+  abbr.rid::after{max-width:70vw;white-space:normal;width:max-content}
+}
+
+.view[hidden]{display:none}
+.vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:26px 0 10px}
+.vhead h2{font-family:var(--head);font-weight:600;font-size:22px;margin:0 0 4px}
+.vhead p{margin:0;color:#5f5e58;font-size:15px}
+.kicker-line{font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin:0 0 4px}
+.dayhead{margin-top:22px}
+.dayhead h2{font-family:var(--head);font-weight:600;font-size:26px;margin:4px 0 2px;letter-spacing:-.015em}
+.dayhead .theme{color:#5f5e58;font-size:16px;margin:0}
+.lbl{font-family:var(--head);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f6d66;margin:14px 0 2px}
+.block .notes{margin:6px 0 0;padding-left:22px}
+.block .notes li{margin:6px 0}
+.block .notes li::marker{color:var(--green)}
+.signals li::marker{color:var(--blue)}
+.lessonlink{font-family:var(--head);font-size:13px;font-weight:600;color:var(--dark);text-decoration:none;border-bottom:1.5px solid var(--orange)}
+.answer p{margin:0}
+.pagerrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+.exambadge{font-family:var(--head);font-weight:600;color:var(--orange)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="mark"></span>Claude Certified Architect Foundations: study days</h1>
+    <p>Plan from Dec 7 to Dec 19, three lessons a day. Tick each lesson when you finish it; ticks save in this browser. Exam: Saturday, December 19, 2026.</p>
+  </header>
+
+  <nav class="picker" aria-label="Choose a study day">
+    <div class="pickerhead">
+      <label>Study day</label>
+      <div class="nav">
+        <button class="btn primary" id="viewDay" data-view="day" type="button">Study day</button>
+        <button class="btn" id="viewMap" data-view="map" type="button">Plan map</button>
+        <button class="btn" id="viewOv" data-view="ov" type="button">Overview</button>
+      </div>
+    </div>
+    <div class="days" id="days" role="tablist">
+<button type="button" role="tab" class="day" data-d="7" aria-selected="false" aria-label="Monday, December 7"><small>Mon</small><b>7</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="8" aria-selected="false" aria-label="Tuesday, December 8"><small>Tue</small><b>8</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="9" aria-selected="false" aria-label="Wednesday, December 9"><small>Wed</small><b>9</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="10" aria-selected="false" aria-label="Thursday, December 10"><small>Thu</small><b>10</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="11" aria-selected="false" aria-label="Friday, December 11"><small>Fri</small><b>11</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="12" aria-selected="false" aria-label="Saturday, December 12"><small>Sat</small><b>12</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="13" aria-selected="false" aria-label="Sunday, December 13"><small>Sun</small><b>13</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="14" aria-selected="false" aria-label="Monday, December 14"><small>Mon</small><b>14</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="15" aria-selected="false" aria-label="Tuesday, December 15"><small>Tue</small><b>15</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="16" aria-selected="false" aria-label="Wednesday, December 16"><small>Wed</small><b>16</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="17" aria-selected="false" aria-label="Thursday, December 17"><small>Thu</small><b>17</b><i><span></span></i></button>
+<button type="button" role="tab" class="day" data-d="18" aria-selected="false" aria-label="Friday, December 18"><small>Fri</small><b>18</b><i><span></span></i></button>
+<button type="button" role="tab" class="day exam" data-d="19" aria-selected="false" aria-label="Saturday, December 19"><small>Sat</small><b>19</b><i><span></span></i></button>
+    </div>
+  </nav>
+
+  <div class="progress">
+    <div class="bar"><span id="barAll"></span></div>
+    <span id="countAll">0 of 0 done</span>
+    <button class="reset" id="reset" type="button">Reset ticks</button>
+  </div>
+
+  <section class="view" id="view-day">
+<section class="dayview" data-d="7" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Monday, December 7</div>
+    <h2>Agentic loops and orchestration</h2>
+    <div class="meta"><span class="chip d1">D1</span></div>
+  </div>
+  <article class="block" data-k="7:1-1">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-7-1_1" data-k="7:1-1" aria-label="Mark done: 1.1 Agentic Loops">
+    <div>
+      <div class="kicker">Lesson 1-1 <span class="chip d1">D1 27%</span></div>
+      <h4><label for="c-7-1_1" style="cursor:pointer">1.1 Agentic Loops</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>stop_reason decides the loop: tool_use continues, end_turn stops.</li><li>Tool results must be appended to the conversation history on every iteration.</li><li>Three anti-patterns: checking text content, iteration caps as the main control, and parsing phrases like &quot;I&#x27;m done&quot;.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>The right answer continues on tool_use, terminates on end_turn and rejects all three anti-patterns.</li><li>Caps guard against runaway loops. They do not fix premature exits.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/1-agentic-architecture/1-1-agentic-loops" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Why is checking response.content[0].type == &quot;text&quot; a wrong way to detect completion?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Claude can return text alongside a tool_use block, so text presence says nothing about whether the agent is finished. Use stop_reason.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="7:1-2">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-7-1_2" data-k="7:1-2" aria-label="Mark done: 1.2 Multi-Agent Orchestration">
+    <div>
+      <div class="kicker">Lesson 1-2 <span class="chip d1">D1 27%</span></div>
+      <h4><label for="c-7-1_2" style="cursor:pointer">1.2 Multi-Agent Orchestration</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Hub-and-spoke: every subagent communicates through the coordinator.</li><li>Subagents do not share memory or inherit the coordinator&#x27;s history.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Direct subagent-to-subagent communication is the wrong answer, even when it is offered as an efficiency gain.</li><li>When output is incomplete, trace the gap to the coordinator&#x27;s decomposition first.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/1-agentic-architecture/1-2-orchestration-patterns" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A report is missing a topic. Where do you look first?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>The coordinator&#x27;s task decomposition. A missing topic usually means the coordinator never assigned it.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="7:1-3">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-7-1_3" data-k="7:1-3" aria-label="Mark done: 1.3 Subagent Invocation and Context Passing">
+    <div>
+      <div class="kicker">Lesson 1-3 <span class="chip d1">D1 27%</span></div>
+      <h4><label for="c-7-1_3" style="cursor:pointer">1.3 Subagent Invocation and Context Passing</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>The coordinator needs Task (or Agent) in allowedTools before it can invoke any subagent.</li><li>Independent subagents run in parallel: emit several Task calls in one response.</li><li>Pass context to a subagent explicitly. It does not inherit the conversation.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>The guide (v1.0) names the tool Task, so answer &quot;Task tool&quot; even where current code shows Agent.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/1-agentic-architecture/1-3-subagent-invocation-context" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>The coordinator&#x27;s subagent definitions look correct, but it never spawns one. What is missing?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>&quot;Task&quot; (or &quot;Agent&quot;) in the coordinator&#x27;s allowedTools.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="8" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Tuesday, December 8</div>
+    <h2>Enforcement, hooks and decomposition</h2>
+    <div class="meta"><span class="chip d1">D1</span></div>
+  </div>
+  <article class="block" data-k="8:1-4">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-8-1_4" data-k="8:1-4" aria-label="Mark done: 1.4 Workflow Enforcement and Handoff">
+    <div>
+      <div class="kicker">Lesson 1-4 <span class="chip d1">D1 27%</span></div>
+      <h4><label for="c-8-1_4" style="cursor:pointer">1.4 Workflow Enforcement and Handoff</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Prompt guidance is probabilistic. Code gates are deterministic.</li><li>Rule: when one failure means financial loss, a security breach or a compliance violation, enforce in code.</li><li>Handoff summaries must keep the customer ID and the recommended action.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Money, security and compliance always mean programmatic enforcement.</li><li>SubagentStart adds context and cannot block. SubagentStop with exit code 2 keeps the subagent working.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/1-agentic-architecture/1-4-workflow-enforcement-handoff" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>For a refund tool, what belongs in a code gate, and what stays in the prompt?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Gate the refund on a verified identity in code. Reply formatting is low-stakes and can stay in the prompt.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="8:1-5">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-8-1_5" data-k="8:1-5" aria-label="Mark done: 1.5 Agent SDK Hooks">
+    <div>
+      <div class="kicker">Lesson 1-5 <span class="chip d1">D1 27%</span></div>
+      <h4><label for="c-8-1_5" style="cursor:pointer">1.5 Agent SDK Hooks</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>PreToolUse hooks enforce policy before a tool runs.</li><li>PostToolUse hooks transform results after the tool runs.</li><li>For a 100% requirement, the right answer is a hook, not a prompt.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>A PostToolUse hook is the wrong answer for blocking an action, because the action has already happened.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/1-agentic-architecture/1-5-agent-sdk-hooks" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Which hook stops a policy-violating refund before it happens?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>PreToolUse. PostToolUse runs after execution, so it can transform or log but not prevent.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="8:1-6">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-8-1_6" data-k="8:1-6" aria-label="Mark done: 1.6 Task Decomposition Strategies">
+    <div>
+      <div class="kicker">Lesson 1-6 <span class="chip d1">D1 27%</span></div>
+      <h4><label for="c-8-1_6" style="cursor:pointer">1.6 Task Decomposition Strategies</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Prompt chaining suits predictable, structured tasks: consistent, but it cannot adapt to unexpected findings.</li><li>Adaptive decomposition suits open-ended investigation.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Traps run both ways: a fixed pipeline for an open-ended task, and dynamic decomposition for a structured one.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/1-agentic-architecture/1-6-task-decomposition" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Which approach fits a structured data migration, and which fits an open-ended codebase audit?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Migration: a fixed pipeline (prompt chaining). Audit: adaptive decomposition.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="9" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Wednesday, December 9</div>
+    <h2>Session resumption and tool design</h2>
+    <div class="meta"><span class="chip d1">D1</span><span class="chip d2">D2</span></div>
+  </div>
+  <article class="block" data-k="9:1-7">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-9-1_7" data-k="9:1-7" aria-label="Mark done: 1.7 Session State and Resumption">
+    <div>
+      <div class="kicker">Lesson 1-7 <span class="chip d1">D1 27%</span></div>
+      <h4><label for="c-9-1_7" style="cursor:pointer">1.7 Session State and Resumption</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Resume when most prior context is still valid.</li><li>Fork to explore a divergent line of work.</li><li>Start fresh with a structured summary when prior tool results describe files that have changed.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Full re-exploration of a large codebase is the wrong answer when only a few files changed.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/1-agentic-architecture/1-7-session-state-resumption" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Three of 50 files changed since the session was paused. What do you do?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Start fresh with a structured summary, then re-analyse only the changed files.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="9:2-1">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-9-2_1" data-k="9:2-1" aria-label="Mark done: 2.1 Tool Interface Design">
+    <div>
+      <div class="kicker">Lesson 2-1 <span class="chip d2">D2 18%</span></div>
+      <h4><label for="c-9-2_1" style="cursor:pointer">2.1 Tool Interface Design</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Weak tool descriptions cause misrouting. Improving the descriptions is the first fix.</li><li>Few-shot examples and routing classifiers come later.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Consolidating tools or adding a classifier is the wrong first step when descriptions are the problem.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/2-tool-design-mcp/2-1-tool-schema-design" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Two tools with minimal descriptions keep getting confused. What is the first fix?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Improve their descriptions so the model can tell them apart.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="9:2-2">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-9-2_2" data-k="9:2-2" aria-label="Mark done: 2.2 Structured Error Responses">
+    <div>
+      <div class="kicker">Lesson 2-2 <span class="chip d2">D2 18%</span></div>
+      <h4><label for="c-9-2_2" style="cursor:pointer">2.2 Structured Error Responses</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>An access failure and a valid empty result need different handling.</li><li>Business errors are not retryable. Generic &quot;Operation failed&quot; messages leave the model guessing.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Most candidates get the empty-result case wrong: a successful query with no rows is not an error.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/2-tool-design-mcp/2-2-structured-error-responses" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A query succeeds and returns no rows. Failure, or valid empty result?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>A valid empty result. Retrying it wastes calls, and reporting it as a failure is wrong.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="10" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Thursday, December 10</div>
+    <h2>Tool distribution, MCP and built-in tools</h2>
+    <div class="meta"><span class="chip d2">D2</span></div>
+  </div>
+  <article class="block" data-k="10:2-3">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-10-2_3" data-k="10:2-3" aria-label="Mark done: 2.3 Tool Distribution and Tool Choice">
+    <div>
+      <div class="kicker">Lesson 2-3 <span class="chip d2">D2 18%</span></div>
+      <h4><label for="c-10-2_3" style="cursor:pointer">2.3 Tool Distribution and Tool Choice</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Keep each agent&#x27;s tool set small and scoped to its role. The 18-tool example is an illustration, not a hard limit.</li><li>Scoped cross-role tools can avoid a coordinator round trip for simple, frequent operations.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Forced tool_choice is for when structured output is required, not as a general fix.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/2-tool-design-mcp/2-3-tool-distribution-choice" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>An agent has 18 tools and picks the wrong one. What change helps most?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Scope the tools so each agent has fewer, role-specific ones.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="10:2-4">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-10-2_4" data-k="10:2-4" aria-label="Mark done: 2.4 MCP Server Integration">
+    <div>
+      <div class="kicker">Lesson 2-4 <span class="chip d2">D2 18%</span></div>
+      <h4><label for="c-10-2_4" style="cursor:pointer">2.4 MCP Server Integration</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>.mcp.json is project-level and version-controlled. ~/.claude.json is personal.</li><li>${ENV_VAR} syntax keeps credentials out of version control.</li><li>Evaluate community servers first. Build custom only for team-specific needs they cannot meet.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>A token pasted into .mcp.json is wrong, even in a private repository.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/2-tool-design-mcp/2-4-mcp-server-integration" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Where does a team-wide MCP server config live, and how is the token kept out of it?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>In the project&#x27;s .mcp.json. The token comes from an environment variable referenced as ${ENV_VAR}.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="10:2-5">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-10-2_5" data-k="10:2-5" aria-label="Mark done: 2.5 Built-in Tools">
+    <div>
+      <div class="kicker">Lesson 2-5 <span class="chip d2">D2 18%</span></div>
+      <h4><label for="c-10-2_5" style="cursor:pointer">2.5 Built-in Tools</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Grep searches file contents. Glob matches file paths.</li><li>Edit is the default for changes. If Edit is not unique, fall back to Read + Write.</li><li>Never read every file at the start.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Using Glob to find function callers is wrong, because Glob does not search contents.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/2-tool-design-mcp/2-5-built-in-tools" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Which tool finds every caller of a function, and which finds every *.test.ts file?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Grep finds the callers, because it searches contents. Glob finds the *.test.ts files, because it matches paths.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="11" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Friday, December 11</div>
+    <h2>Claude Code configuration, part 1</h2>
+    <div class="meta"><span class="chip d3">D3</span></div>
+  </div>
+  <article class="block" data-k="11:3-1">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-11-3_1" data-k="11:3-1" aria-label="Mark done: 3.1 CLAUDE.md Hierarchy">
+    <div>
+      <div class="kicker">Lesson 3-1 <span class="chip d3">D3 20%</span></div>
+      <h4><label for="c-11-3_1" style="cursor:pointer">3.1 CLAUDE.md Hierarchy</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Configuration loads automatically, based on its level and location.</li><li>/memory and similar commands show what is loaded. They do not load anything.</li><li>Project-level instructions are version-controlled and shared; user-level ones are personal.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>The exam tests which level applies where, and whether you can spot the wrong level.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/3-claude-code-config/3-1-claude-md-hierarchy" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A new team member does not get the team&#x27;s coding standards. What is the likely cause?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>The standards are in a personal user-level file, not the shared project-level CLAUDE.md.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="11:3-2">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-11-3_2" data-k="11:3-2" aria-label="Mark done: 3.2 Custom Slash Commands and Skills">
+    <div>
+      <div class="kicker">Lesson 3-2 <span class="chip d3">D3 20%</span></div>
+      <h4><label for="c-11-3_2" style="cursor:pointer">3.2 Custom Slash Commands and Skills</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Project-level .claude/ is shared via git. User-level ~/.claude/ is personal.</li><li>Skills are directories with a SKILL.md, loaded on demand. Commands are flat .md files.</li><li>Always-on conventions belong in CLAUDE.md or .claude/rules/, not in a skill.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Putting a team-shared command in a user-scoped path is wrong.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/3-claude-code-config/3-2-slash-commands-skills" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Where does a team-shared review command live?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>In the project&#x27;s .claude/commands, so git shares it.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="11:3-3">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-11-3_3" data-k="11:3-3" aria-label="Mark done: 3.3 Path-Specific Rules">
+    <div>
+      <div class="kicker">Lesson 3-3 <span class="chip d3">D3 20%</span></div>
+      <h4><label for="c-11-3_3" style="cursor:pointer">3.3 Path-Specific Rules</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Path-scoped rules load only when you edit matching files, so they use fewer tokens.</li><li>Cross-directory conventions, such as test files beside source files, use path-specific rules with glob patterns.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Root CLAUDE.md or a CLAUDE.md in every directory are the wrong options here.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/3-claude-code-config/3-3-path-specific-rules" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A convention applies to every test file, and the tests sit beside their source files. Where does it go?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>A path-specific rule with a glob pattern matching the test files.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="12" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Saturday, December 12</div>
+    <h2>Claude Code configuration, part 2</h2>
+    <div class="meta"><span class="chip d3">D3</span></div>
+  </div>
+  <article class="block" data-k="12:3-4">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-12-3_4" data-k="12:3-4" aria-label="Mark done: 3.4 Plan Mode vs Direct Execution">
+    <div>
+      <div class="kicker">Lesson 3-4 <span class="chip d3">D3 20%</span></div>
+      <h4><label for="c-12-3_4" style="cursor:pointer">3.4 Plan Mode vs Direct Execution</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Choose by ambiguity, not difficulty.</li><li>A hard bug with a clear stack trace and a known cause suits direct execution.</li><li>A feature with several valid designs that touches several modules suits plan mode.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>A common trap is switching from direct execution to plan mode late, after the work has already started.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/3-claude-code-config/3-4-plan-mode-execution" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A bug has a clear stack trace, a single function and a known cause. Which mode?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Direct execution.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="12:3-5">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-12-3_5" data-k="12:3-5" aria-label="Mark done: 3.5 Iterative Refinement Techniques">
+    <div>
+      <div class="kicker">Lesson 3-5 <span class="chip d3">D3 20%</span></div>
+      <h4><label for="c-12-3_5" style="cursor:pointer">3.5 Iterative Refinement Techniques</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Concrete input/output examples: when you know the exact transformation but the model interprets it inconsistently.</li><li>Interview pattern: when the domain is unfamiliar and you might miss considerations.</li><li>Interacting fixes go to Claude together, not one message at a time.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Do not confuse the two techniques: they solve different problems.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/3-claude-code-config/3-5-iterative-refinement" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>You know the exact transformation, but the model applies it inconsistently. Which technique?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Concrete input/output examples.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="12:3-6">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-12-3_6" data-k="12:3-6" aria-label="Mark done: 3.6 CI/CD Integration">
+    <div>
+      <div class="kicker">Lesson 3-6 <span class="chip d3">D3 20%</span></div>
+      <h4><label for="c-12-3_6" style="cursor:pointer">3.6 CI/CD Integration</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Use claude -p for CLI calls in CI.</li><li>A CI log that shows Claude waiting for input means the -p flag is missing.</li><li>Self-review in the same session is weaker than independent review. The Batch API is wrong for pre-merge checks.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>CLAUDE_HEADLESS=true and --batch are not real flags. Redirecting stdin from /dev/null does not fix it properly.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/3-claude-code-config/3-6-cicd-integration" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A CI job hangs while Claude waits for input. What is the fix?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Add -p (print mode) to the claude command.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="13" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Sunday, December 13</div>
+    <h2>Prompt engineering and structured output, part 1</h2>
+    <div class="meta"><span class="chip d4">D4</span></div>
+  </div>
+  <article class="block" data-k="13:4-1">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-13-4_1" data-k="13:4-1" aria-label="Mark done: 4.1 System Prompts with Explicit Criteria">
+    <div>
+      <div class="kicker">Lesson 4-1 <span class="chip d4">D4 20%</span></div>
+      <h4><label for="c-13-4_1" style="cursor:pointer">4.1 System Prompts with Explicit Criteria</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Explicit categorical criteria beat vague instructions and confidence-based filtering.</li><li>False positives in one category reduce trust in every category.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>&quot;Only report high-confidence findings&quot; and &quot;be conservative&quot; are tempting wrong answers.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/4-prompt-engineering/4-1-system-prompts" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A review prompt produces too many false positives. Which fix?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Replace vague instructions with explicit categorical criteria, not a confidence filter.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="13:4-2">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-13-4_2" data-k="13:4-2" aria-label="Mark done: 4.2 Few-Shot Prompting">
+    <div>
+      <div class="kicker">Lesson 4-2 <span class="chip d4">D4 20%</span></div>
+      <h4><label for="c-13-4_2" style="cursor:pointer">4.2 Few-Shot Prompting</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Use 2 to 4 targeted examples, with reasoning, when instructions alone are inconsistent.</li><li>Few-shot examples also help with ambiguous judgement calls and empty fields where data exists.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>When the question asks whether to add more instructions or examples, the answer is almost always examples.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/4-prompt-engineering/4-2-few-shot-prompting" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Output formatting is inconsistent despite detailed instructions. What do you add?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>2 to 4 targeted few-shot examples, with reasoning.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="13:4-3">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-13-4_3" data-k="13:4-3" aria-label="Mark done: 4.3 Structured Output with Tool Use">
+    <div>
+      <div class="kicker">Lesson 4-3 <span class="chip d4">D4 20%</span></div>
+      <h4><label for="c-13-4_3" style="cursor:pointer">4.3 Structured Output with Tool Use</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>tool_use with a JSON schema stops syntax errors, not semantic ones.</li><li>Optional or nullable fields stop fabrication when the source may lack information.</li><li>tool_choice &quot;any&quot; guarantees structured output for an unknown document type.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>The belief that tool_use prevents all extraction errors is the usual trap.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/4-prompt-engineering/4-3-structured-output" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>What does a JSON schema with tool_use guarantee, and what does it not?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>It guarantees valid structure and syntax. It does not guarantee the values are semantically correct.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="14" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Monday, December 14</div>
+    <h2>Prompt engineering and structured output, part 2</h2>
+    <div class="meta"><span class="chip d4">D4</span></div>
+  </div>
+  <article class="block" data-k="14:4-4">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-14-4_4" data-k="14:4-4" aria-label="Mark done: 4.4 Validation, Retry, and Feedback Loops">
+    <div>
+      <div class="kicker">Lesson 4-4 <span class="chip d4">D4 20%</span></div>
+      <h4><label for="c-14-4_4" style="cursor:pointer">4.4 Validation, Retry, and Feedback Loops</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>A retry sends the original document, the failed extraction and the specific validation error.</li><li>Retries fix format and structural errors. They cannot create information the source does not contain.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Identify whether a failure is fixable before you retry. Pydantic still earns its place alongside the schema.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/4-prompt-engineering/4-4-validation-retry-loops" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A retry failed with the same error again. What did the retry leave out?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>The specific validation error in the feedback (and the original document).</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="14:4-5">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-14-4_5" data-k="14:4-5" aria-label="Mark done: 4.5 Batch Processing Strategies">
+    <div>
+      <div class="kicker">Lesson 4-5 <span class="chip d4">D4 20%</span></div>
+      <h4><label for="c-14-4_5" style="cursor:pointer">4.5 Batch Processing Strategies</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Batch only latency-tolerant work. Keep blocking work synchronous.</li><li>Refine prompts on a sample set before a full batch run.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>A manager proposing to batch everything to save money is the classic wrong answer.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/4-prompt-engineering/4-5-batch-processing" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A workflow needs your own tool to run mid-request. Why is batch the wrong choice even though it is cheaper?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Batch has no latency guarantee, and it cannot run your tool in the middle of a request.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="14:4-6">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-14-4_6" data-k="14:4-6" aria-label="Mark done: 4.6 Multi-Instance and Multi-Pass Review">
+    <div>
+      <div class="kicker">Lesson 4-6 <span class="chip d4">D4 20%</span></div>
+      <h4><label for="c-14-4_6" style="cursor:pointer">4.6 Multi-Instance and Multi-Pass Review</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Use an independent instance for review: same-session review keeps its own reasoning.</li><li>Split large reviews into per-file passes plus a cross-file integration pass.</li><li>Calibrate confidence thresholds on a labelled validation set before routing on them.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>A bigger context window does not fix attention dilution.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/4-prompt-engineering/4-6-multi-pass-review" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A review of 40 files gets sloppy toward the end. What do you change?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Split it into per-file passes, then add a cross-file integration pass with an independent reviewer.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="15" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Tuesday, December 15</div>
+    <h2>Context management and reliability, part 1</h2>
+    <div class="meta"><span class="chip d5">D5</span></div>
+  </div>
+  <article class="block" data-k="15:5-1">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-15-5_1" data-k="15:5-1" aria-label="Mark done: 5.1 Context Window Management">
+    <div>
+      <div class="kicker">Lesson 5-1 <span class="chip d5">D5 15%</span></div>
+      <h4><label for="c-15-5_1" style="cursor:pointer">5.1 Context Window Management</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>The persistent case facts block keeps transactional facts in every prompt, never summarised.</li><li>Progressive summarisation loses amounts and dates; that is why the block exists.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Traps: telling the model to attend to everything, keeping full tool results &quot;just in case&quot;, and selective truncation.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/5-context-management/5-1-context-window-management" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>An agent loses amounts and dates after several summaries. What is the fix?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>A persistent case facts block that carries the transactional facts in every prompt.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="15:5-2">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-15-5_2" data-k="15:5-2" aria-label="Mark done: 5.2 Escalation and Ambiguity Resolution">
+    <div>
+      <div class="kicker">Lesson 5-2 <span class="chip d5">D5 15%</span></div>
+      <h4><label for="c-15-5_2" style="cursor:pointer">5.2 Escalation and Ambiguity Resolution</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Valid triggers: an explicit human request (honour it immediately), policy gaps, and inability to make progress.</li><li>Unreliable triggers: sentiment, and self-reported confidence.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Selecting from ambiguous customer matches by recency or activity is wrong. Ask for disambiguation instead.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/5-context-management/5-2-escalation-ambiguity" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Two customer records match a query. What does the agent do?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>It asks for an identifier that disambiguates them. It does not guess by the most recent record.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="15:5-3">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-15-5_3" data-k="15:5-3" aria-label="Mark done: 5.3 Error Propagation in Multi-Agent Systems">
+    <div>
+      <div class="kicker">Lesson 5-3 <span class="chip d5">D5 15%</span></div>
+      <h4><label for="c-15-5_3" style="cursor:pointer">5.3 Error Propagation in Multi-Agent Systems</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Structured error context lets the coordinator recover intelligently.</li><li>Avoid silent suppression and terminating the whole workflow over one failure.</li><li>Access failures may need a retry. Valid empty results do not.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>A timeout reported as a successful empty result is the trap the exam tests most directly.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/5-context-management/5-3-error-propagation" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A subagent times out. What should the coordinator receive?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Structured error context: the failure type, what was attempted, and any partial results. Not an empty success.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="16" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Wednesday, December 16</div>
+    <h2>Context management and reliability, part 2</h2>
+    <div class="meta"><span class="chip d5">D5</span></div>
+  </div>
+  <article class="block" data-k="16:5-4">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-16-5_4" data-k="16:5-4" aria-label="Mark done: 5.4 Codebase Exploration and Context Degradation">
+    <div>
+      <div class="kicker">Lesson 5-4 <span class="chip d5">D5 15%</span></div>
+      <h4><label for="c-16-5_4" style="cursor:pointer">5.4 Codebase Exploration and Context Degradation</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Context degradation means the model stops using earlier specific findings. It is not a token-limit problem.</li><li>Scratchpad files keep findings outside the context. Subagents isolate verbose exploration. Manifests carry progress across sessions.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>A bigger window does not fix degradation. Restarting without saving state loses the findings.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/5-context-management/5-4-codebase-exploration" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>A long session is degrading. What do you do before restarting?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Save the findings to a scratchpad or manifest file, then restart and reload them.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="16:5-5">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-16-5_5" data-k="16:5-5" aria-label="Mark done: 5.5 Human Review and Confidence Calibration">
+    <div>
+      <div class="kicker">Lesson 5-5 <span class="chip d5">D5 15%</span></div>
+      <h4><label for="c-16-5_5" style="cursor:pointer">5.5 Human Review and Confidence Calibration</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Aggregate accuracy can hide large error rates on some document types or fields.</li><li>Validate by document type and field, and calibrate against a labelled validation set.</li><li>Send the highest-uncertainty items to reviewers first, and sample the high-confidence ones too.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Using 97% aggregate accuracy to justify automating everything is the trap.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/5-context-management/5-5-human-review-calibration" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Aggregate accuracy is 97%. Does that justify removing human review?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>No. Validate by segment, calibrate, and keep sampling the high-confidence extractions.</p></div></div></details></div>
+  </details>
+</article><article class="block" data-k="16:5-6">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-16-5_6" data-k="16:5-6" aria-label="Mark done: 5.6 Information Provenance and Multi-Source Synthesis">
+    <div>
+      <div class="kicker">Lesson 5-6 <span class="chip d5">D5 15%</span></div>
+      <h4><label for="c-16-5_6" style="cursor:pointer">5.6 Information Provenance and Multi-Source Synthesis</label></h4>
+    </div>
+  </div>
+  <p class="lbl">Read</p>
+  <ul class="notes"><li>Map every claim to its source, excerpt and date, and keep those mappings through synthesis.</li><li>Annotate conflicts with both values and their sources. Different dates can explain different numbers.</li></ul>
+  <p class="lbl">Exam signals</p>
+  <ul class="notes signals"><li>Picking the most recent, the average or the most authoritative value is wrong. Match the format to the content.</li></ul>
+  <p style="margin:12px 0 0"><a class="lessonlink" href="https://aicertguides.com/learn/5-context-management/5-6-information-provenance" target="_blank" rel="noopener">Open lesson on AI Cert Guides &rarr;</a></p>
+  <p class="lbl">Check yourself</p>
+  <details class="dd"><summary>Two credible sources disagree on a number. What does the synthesis do?</summary>
+    <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>It annotates both values with their sources and dates. It does not pick one.</p></div></div></details></div>
+  </details>
+</article>
+</section>
+<section class="dayview" data-d="17" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Thursday, December 17</div>
+    <h2>Mock exam and weak-spot review</h2>
+    <div class="meta"></div>
+  </div>
+  <article class="block" data-k="17:m1">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-17-m1" data-k="17:m1" aria-label="Mark done: Take mock exam 1 (60 questions, 120 minutes), timed">
+    <div>
+      <div class="kicker">Task</div>
+      <h4><label for="c-17-m1" style="cursor:pointer">Take mock exam 1 (60 questions, 120 minutes), timed</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>Use the AI Cert Guides mock exam page, under exam conditions.</li><li>Score it by domain.</li></ul>
+</article><article class="block" data-k="17:m2">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-17-m2" data-k="17:m2" aria-label="Mark done: Review every wrong answer">
+    <div>
+      <div class="kicker">Task</div>
+      <h4><label for="c-17-m2" style="cursor:pointer">Review every wrong answer</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>For each one, reread the matching lesson&#x27;s exam-trap section.</li><li>Write down which trap you fell for.</li></ul>
+</article><article class="block" data-k="17:m3">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-17-m3" data-k="17:m3" aria-label="Mark done: Reread the lesson for any domain you scored under 80%">
+    <div>
+      <div class="kicker">Task</div>
+      <h4><label for="c-17-m3" style="cursor:pointer">Reread the lesson for any domain you scored under 80%</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>Only the material for your weak spots.</li></ul>
+</article>
+</section>
+<section class="dayview" data-d="18" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Friday, December 18</div>
+    <h2>Final review, no new lessons</h2>
+    <div class="meta"></div>
+  </div>
+  <article class="block" data-k="18:r1">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-18-r1" data-k="18:r1" aria-label="Mark done: Reread the exam-trap sections for your two weakest domains">
+    <div>
+      <div class="kicker">Task</div>
+      <h4><label for="c-18-r1" style="cursor:pointer">Reread the exam-trap sections for your two weakest domains</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>No new lessons today.</li></ul>
+</article><article class="block" data-k="18:r2">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-18-r2" data-k="18:r2" aria-label="Mark done: Redo the check-yourself questions from those lessons">
+    <div>
+      <div class="kicker">Task</div>
+      <h4><label for="c-18-r2" style="cursor:pointer">Redo the check-yourself questions from those lessons</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>Answer in your own words first, then open the answer.</li></ul>
+</article><article class="block" data-k="18:r3">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-18-r3" data-k="18:r3" aria-label="Mark done: Optional: mock exam 2 in the morning, then review">
+    <div>
+      <div class="kicker">Task</div>
+      <h4><label for="c-18-r3" style="cursor:pointer">Optional: mock exam 2 in the morning, then review</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>Stop early and rest.</li></ul>
+</article>
+</section>
+<section class="dayview" data-d="19" hidden>
+  <div class="dayhead">
+    <div class="kicker-line">Saturday, December 19 &middot; <span class="exambadge">Exam</span></div>
+    <h2>Exam day</h2>
+    <div class="meta"></div>
+  </div>
+  <article class="block" data-k="19:e1">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-19-e1" data-k="19:e1" aria-label="Mark done: Sit the exam">
+    <div>
+      <div class="kicker">Task</div>
+      <h4><label for="c-19-e1" style="cursor:pointer">Sit the exam</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>Pass mark per AI Cert Guides: 720 on a 1,000-point scale. Not checked against the official guide.</li></ul>
+</article>
+</section>
+    <div class="pagerrow">
+      <button class="btn" id="prevBtn" type="button">&larr; Previous day</button>
+      <button class="btn" id="todayBtn" type="button">Today</button>
+      <button class="btn" id="nextBtn" type="button">Next day &rarr;</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-map" hidden>
+    <div class="vhead"><div><h2>Plan map</h2><p>Dec 7 to Dec 19, in order. Click a day to open it.</p></div><button class="btn" type="button" data-view="day">&larr; Back to study day</button></div>
+    <div class="mapwrap" style="padding:0"><table class="facts"><thead><tr><th>Day</th><th>Theme</th><th>Lessons</th><th>Domains</th></tr></thead><tbody>
+<tr><td><button type="button" data-go="7">Mon 7</button></td><td>Agentic loops and orchestration</td><td>1-1, 1-2, 1-3</td><td>D1</td></tr>
+<tr><td><button type="button" data-go="8">Tue 8</button></td><td>Enforcement, hooks and decomposition</td><td>1-4, 1-5, 1-6</td><td>D1</td></tr>
+<tr><td><button type="button" data-go="9">Wed 9</button></td><td>Session resumption and tool design</td><td>1-7, 2-1, 2-2</td><td>D1, D2</td></tr>
+<tr><td><button type="button" data-go="10">Thu 10</button></td><td>Tool distribution, MCP and built-in tools</td><td>2-3, 2-4, 2-5</td><td>D2</td></tr>
+<tr><td><button type="button" data-go="11">Fri 11</button></td><td>Claude Code configuration, part 1</td><td>3-1, 3-2, 3-3</td><td>D3</td></tr>
+<tr><td><button type="button" data-go="12">Sat 12</button></td><td>Claude Code configuration, part 2</td><td>3-4, 3-5, 3-6</td><td>D3</td></tr>
+<tr><td><button type="button" data-go="13">Sun 13</button></td><td>Prompt engineering and structured output, part 1</td><td>4-1, 4-2, 4-3</td><td>D4</td></tr>
+<tr><td><button type="button" data-go="14">Mon 14</button></td><td>Prompt engineering and structured output, part 2</td><td>4-4, 4-5, 4-6</td><td>D4</td></tr>
+<tr><td><button type="button" data-go="15">Tue 15</button></td><td>Context management and reliability, part 1</td><td>5-1, 5-2, 5-3</td><td>D5</td></tr>
+<tr><td><button type="button" data-go="16">Wed 16</button></td><td>Context management and reliability, part 2</td><td>5-4, 5-5, 5-6</td><td>D5</td></tr>
+<tr><td><button type="button" data-go="17">Thu 17</button></td><td>Mock exam and weak-spot review</td><td>Mock and review</td><td>&ndash;</td></tr>
+<tr><td><button type="button" data-go="18">Fri 18</button></td><td>Final review, no new lessons</td><td>Mock and review</td><td>&ndash;</td></tr>
+<tr><td><button type="button" data-go="19">Sat 19</button></td><td>Exam day</td><td>Mock and review</td><td>&ndash;</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="view" id="view-ov" hidden>
+    <div class="vhead"><div><h2>Overview</h2><p>Exam weights, the daily routine, sources and open caveats.</p></div><button class="btn" type="button" data-view="day">&larr; Back to study day</button></div>
+    <article class="block">
+      <div class="kicker">Domain weights</div>
+      <table class="facts">
+        <tr><th class="wide">D1 Agentic Architecture &amp; Orchestration</th><td>27%, 7 lessons</td></tr>
+        <tr><th class="wide">D2 Tool Design &amp; MCP Integration</th><td>18%, 5 lessons</td></tr>
+        <tr><th class="wide">D3 Claude Code Configuration &amp; Workflows</th><td>20%, 6 lessons</td></tr>
+        <tr><th class="wide">D4 Prompt Engineering &amp; Structured Output</th><td>20%, 6 lessons</td></tr>
+        <tr><th class="wide">D5 Context Management &amp; Reliability</th><td>15%, 6 lessons</td></tr>
+      </table>
+    </article>
+    <article class="block">
+      <div class="kicker">Daily routine (60 to 75 minutes)</div>
+      <ul class="notes">
+        <li>Read each lesson's key points and exam signals.</li>
+        <li>Answer the check-yourself question in your own words before you open the answer.</li>
+        <li>Tick the lesson when you finish it.</li>
+      </ul>
+    </article>
+    <article class="block">
+      <div class="kicker">Sources and caveats</div>
+      <ul class="notes">
+        <li>Lesson content: AI Cert Guides, the Architect (Foundations) curriculum. The lesson pages cite Exam Guide v1.0 (July 2026).</li>
+        <li>The official guide is stored in the repo at <code>guides/Claude_Certified_Architect_Foundations_Exam_Guide.pdf</code>. This page has not been checked against it yet.</li>
+        <li>Some lesson facts come from the AI Cert Guides site and are not verified against Anthropic's docs, for example the extra stop_reason values and the pass mark (720 of 1,000).</li>
+      </ul>
+    </article>
+  </section>
+</div>
+
+<script>
+(function() {
+  var STORE = "ccar-f-plan-v2";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { done = {}; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(done)); } catch (e) {} }
+
+  var days = Array.prototype.slice.call(document.querySelectorAll('.dayview'));
+  var order = days.map(function(s) { return +s.getAttribute('data-d'); });
+  var dayBtns = Array.prototype.slice.call(document.querySelectorAll('#days .day'));
+  var current = order[0];
+
+  function keysFor(d) {
+    var s = document.querySelector('.dayview[data-d="' + d + '"]');
+    return Array.prototype.slice.call(s.querySelectorAll('input.check')).map(function(c) { return c.getAttribute('data-k'); });
+  }
+  function dayFrac(d) {
+    var ks = keysFor(d); if (!ks.length) return 0;
+    return ks.filter(function(k) { return done[k]; }).length / ks.length;
+  }
+
+  function paintChecks() {
+    document.querySelectorAll('input.check').forEach(function(c) {
+      var k = c.getAttribute('data-k');
+      c.checked = !!done[k];
+      c.closest('.block').classList.toggle('done', !!done[k]);
+    });
+  }
+
+  function paintDays() {
+    dayBtns.forEach(function(b) {
+      var d = +b.getAttribute('data-d');
+      b.setAttribute('aria-selected', d === current ? 'true' : 'false');
+      b.classList.toggle('sel', d === current);
+      b.querySelector('i span').style.width = Math.round(dayFrac(d) * 100) + '%';
+    });
+  }
+
+  function paintAll() {
+    var all = []; order.forEach(function(d) { all = all.concat(keysFor(d)); });
+    var n = all.filter(function(k) { return done[k]; }).length;
+    document.getElementById('barAll').style.width = (all.length ? n / all.length * 100 : 0) + '%';
+    document.getElementById('countAll').textContent = n + ' of ' + all.length + ' done';
+  }
+
+  function showDay(d) {
+    current = d;
+    days.forEach(function(s) { s.hidden = +s.getAttribute('data-d') !== d; });
+    document.getElementById('prevBtn').disabled = order.indexOf(d) === 0;
+    document.getElementById('nextBtn').disabled = order.indexOf(d) === order.length - 1;
+    paintDays();
+  }
+
+  function showView(v) {
+    document.getElementById('view-day').hidden = v !== 'day';
+    document.getElementById('view-map').hidden = v !== 'map';
+    document.getElementById('view-ov').hidden = v !== 'ov';
+    document.querySelectorAll('.nav .btn[data-view]').forEach(function(b) {
+      b.classList.toggle('primary', b.getAttribute('data-view') === v);
+    });
+    document.getElementById('days').style.display = v === 'day' ? '' : 'none';
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.nav .btn[data-view]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var v = b.getAttribute('data-view');
+      showView(v);
+      if (v === 'day') showDay(current);
+    });
+  });
+  document.querySelectorAll('[data-view]').forEach(function(b) {
+    if (b.classList.contains('btn') && !b.closest('.nav')) b.addEventListener('click', function() { showView(b.getAttribute('data-view')); showDay(current); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b) {
+    b.addEventListener('click', function() { showView('day'); showDay(+b.getAttribute('data-go')); window.scrollTo(0, 0); });
+  });
+
+  dayBtns.forEach(function(b) {
+    b.addEventListener('click', function() { showDay(+b.getAttribute('data-d')); });
+  });
+  document.getElementById('prevBtn').addEventListener('click', function() {
+    var i = order.indexOf(current); if (i > 0) { showDay(order[i - 1]); window.scrollTo(0, 0); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', function() {
+    var i = order.indexOf(current); if (i < order.length - 1) { showDay(order[i + 1]); window.scrollTo(0, 0); }
+  });
+  document.getElementById('todayBtn').addEventListener('click', function() {
+    var now = new Date();
+    var t = (now.getFullYear() === 2026 && now.getMonth() === 11 && order.indexOf(now.getDate()) !== -1) ? now.getDate() : order[0];
+    showDay(t); window.scrollTo(0, 0);
+  });
+
+  document.querySelectorAll('input.check').forEach(function(c) {
+    c.addEventListener('change', function() {
+      done[c.getAttribute('data-k')] = c.checked;
+      save(); paintChecks(); paintDays(); paintAll();
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function() {
+    if (confirm('Clear all ticks?')) { done = {}; save(); paintChecks(); paintDays(); paintAll(); }
+  });
+
+  // Open the first day that still has unfinished work.
+  var firstOpen = order.find(function(d) { return dayFrac(d) < 1; });
+  paintChecks(); paintAll();
+  showView('day');
+  showDay(firstOpen === undefined ? order[order.length - 1] : firstOpen);
+})();
+</script>
+</body>
+</html>
