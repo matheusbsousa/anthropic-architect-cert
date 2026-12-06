@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-F Study Plan, Dec 7 to Dec 19</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.5; color: #1d1d1f; background: #fff; }
+  h1 { font-size: 1.7rem; margin-bottom: 4px; }
+  h2 { font-size: 1.2rem; margin-top: 32px; border-bottom: 1px solid #e5e5e5; padding-bottom: 4px; }
+  .meta { color: #555; margin-top: 0; }
+  .card { border: 1px solid #e5e5e5; border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .card ul { margin: 6px 0 0; padding-left: 20px; }
+  .card li { margin: 3px 0; }
+  .time { color: #555; font-size: 0.9rem; }
+  .tag { display: inline-block; font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; background: #eef3ff; color: #2b4a9b; margin-left: 6px; vertical-align: middle; }
+  a { color: #2b4a9b; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; font-size: 0.95rem; }
+  .rule { background: #fafafa; border-left: 3px solid #2b4a9b; padding: 10px 14px; margin: 14px 0; }
+</style>
+</head>
+<body>
+
+<h1>CCAR-F study plan: Dec 7 to Dec 19</h1>
+<p class="meta">Exam: Dec 19. Source: <a href="https://aicertguides.com/dashboard?cert=architect-foundations">AI Cert Guides, Architect (Foundations)</a>, 30 lessons across 5 domains. Domain weights come from the exam guide: D1 27%, D2 18%, D3 20%, D4 20%, D5 15%.</p>
+
+<div class="rule">
+  <strong>Daily routine (about 60 to 75 minutes):</strong>
+  read each lesson's "What You Need to Know" and "Exam Trap" sections, answer the focus questions in your own words, then use the lesson's Drill Mode if it has one. Write one sentence per lesson that you could say to someone else.
+  <br><strong>Ground rule:</strong> where a lesson's claim is about a specific feature, check it against the official Anthropic docs before you memorise it.
+</div>
+
+<h2>Week 1: Domains 1 and 2</h2>
+
+<div class="card">
+  <h3>Mon Dec 7 <span class="tag">D1 27%</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/1-agentic-architecture/1-1-agentic-loops">1.1 Agentic Loops</a>: the loop ends on <code>stop_reason</code>, never on text content, iteration caps, or "I'm done" phrases. Tool results must go back into history.</li>
+    <li><a href="https://aicertguides.com/learn/1-agentic-architecture/1-2-orchestration-patterns">1.2 Multi-Agent Orchestration</a>: when output is wrong, trace it to the coordinator's decomposition first. Subagents share no memory.</li>
+    <li><a href="https://aicertguides.com/learn/1-agentic-architecture/1-3-subagent-invocation-context">1.3 Subagent Invocation and Context Passing</a>: pass context explicitly. Run independent subagents in parallel.</li>
+  </ul>
+  <p class="time">Focus question: why is checking <code>content[0].type</code> wrong, and why is a 10-loop cap the wrong fix?</p>
+</div>
+
+<div class="card">
+  <h3>Tue Dec 8 <span class="tag">D1 27%</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/1-agentic-architecture/1-4-workflow-enforcement-handoff">1.4 Workflow Enforcement and Handoff</a>: use code gates for financial, security, and compliance steps. Prompts are for low-stakes style. Handoff summaries must keep customer ID and the recommended action.</li>
+    <li><a href="https://aicertguides.com/learn/1-agentic-architecture/1-5-agent-sdk-hooks">1.5 Agent SDK Hooks</a>: PreToolUse can block an action. PostToolUse runs after the action has happened, so it can't prevent it.</li>
+    <li><a href="https://aicertguides.com/learn/1-agentic-architecture/1-6-task-decomposition">1.6 Task Decomposition</a>: fixed pipelines for known steps, adaptive decomposition for open-ended investigation.</li>
+  </ul>
+  <p class="time">Focus question: for a refund tool, what would you put in a hook or gate, and what would you leave to the prompt?</p>
+</div>
+
+<div class="card">
+  <h3>Wed Dec 9 <span class="tag">D1 + D2</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/1-agentic-architecture/1-7-session-state-resumption">1.7 Session State and Resumption</a>: resuming after file changes can leave stale tool results. Re-check the changed files, don't re-explore everything, and know when fork_session is the right tool.</li>
+    <li><a href="https://aicertguides.com/learn/2-tool-design-mcp/2-1-tool-schema-design">2.1 Tool Interface Design</a>: good descriptions fix misrouting before routing classifiers or few-shot examples do.</li>
+    <li><a href="https://aicertguides.com/learn/2-tool-design-mcp/2-2-structured-error-responses">2.2 Structured Error Responses</a>: an empty result from a successful query is not an error. Business errors are not retryable. A generic "Operation failed" leaves the model guessing.</li>
+  </ul>
+  <p class="time">Focus question: a tool returns "no rows". Is that a failure, and should the agent retry it?</p>
+</div>
+
+<div class="card">
+  <h3>Thu Dec 10 <span class="tag">D2 18%</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/2-tool-design-mcp/2-3-tool-distribution-choice">2.3 Tool Distribution and Tool Choice</a>: too many tools (18 is too many) hurts selection. Scope tools per subagent. Forced <code>tool_choice</code> is for when structured output is required.</li>
+    <li><a href="https://aicertguides.com/learn/2-tool-design-mcp/2-4-mcp-server-integration">2.4 MCP Server Integration</a>: use existing servers for standard integrations. Team config goes in <code>.mcp.json</code>, and tokens never go in the repo.</li>
+    <li><a href="https://aicertguides.com/learn/2-tool-design-mcp/2-5-built-in-tools">2.5 Built-in Tools</a>: Grep finds content, Glob finds files by name. Try Edit before Read + Write. Widen <code>old_string</code> only if it still matches uniquely.</li>
+  </ul>
+  <p class="time">Focus question: which built-in tool finds all callers of a function, and which one finds every <code>*.test.ts</code> file?</p>
+</div>
+
+<h2>Week 2: Domains 3, 4 and 5</h2>
+
+<div class="card">
+  <h3>Fri Dec 11 <span class="tag">D3 20%</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/3-claude-code-config/3-1-claude-md-hierarchy">3.1 CLAUDE.md Hierarchy</a>: know which file loads for which person and scope. <code>/memory</code> doesn't trigger loading.</li>
+    <li><a href="https://aicertguides.com/learn/3-claude-code-config/3-2-slash-commands-skills">3.2 Slash Commands and Skills</a>: team-shared commands go in the project, not in a user-scoped path. Skills are on-demand, not always-on guidance.</li>
+    <li><a href="https://aicertguides.com/learn/3-claude-code-config/3-3-path-specific-rules">3.3 Path-Specific Rules</a>: cross-directory conventions go in path-specific rules, not one directory-level CLAUDE.md.</li>
+  </ul>
+  <p class="time">Focus question: where would a team-wide convention that applies to all test files live?</p>
+</div>
+
+<div class="card">
+  <h3>Sat Dec 12 <span class="tag">D3 20%</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/3-claude-code-config/3-4-plan-mode-execution">3.4 Plan Mode vs Direct Execution</a>: multi-file architecture gets a plan. A single-file bug with a clear stack trace goes direct.</li>
+    <li><a href="https://aicertguides.com/learn/3-claude-code-config/3-5-iterative-refinement">3.5 Iterative Refinement</a>: give concrete input-output examples. Send interacting fixes together, not one at a time. Use the interview pattern only when you don't know the transformation.</li>
+    <li><a href="https://aicertguides.com/learn/3-claude-code-config/3-6-cicd-integration">3.6 CI/CD Integration</a>: headless flags stop CI from waiting for input. Self-review in the same session is weaker than independent review. The Batch API is wrong for pre-merge checks.</li>
+  </ul>
+  <p class="time">Focus question: a CI job hangs waiting for input. Which flag is the fix, and why is the Batch API not?</p>
+</div>
+
+<div class="card">
+  <h3>Sun Dec 13 <span class="tag">D4 20%</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/4-prompt-engineering/4-1-system-prompts">4.1 System Prompts with Explicit Criteria</a>: "be conservative" and confidence thresholds don't fix false positives. Define explicit criteria and review categories.</li>
+    <li><a href="https://aicertguides.com/learn/4-prompt-engineering/4-2-few-shot-prompting">4.2 Few-Shot Prompting</a>: examples fix inconsistent format and judgement calls, not just detailed instructions.</li>
+    <li><a href="https://aicertguides.com/learn/4-prompt-engineering/4-3-structured-output">4.3 Structured Output with Tool Use</a>: a JSON schema doesn't prevent every extraction error. <code>tool_choice: "auto"</code> doesn't guarantee a tool call. Making every field required doesn't guarantee completeness.</li>
+  </ul>
+  <p class="time">Focus question: what does tool_use with a schema guarantee, and what does it not?</p>
+</div>
+
+<div class="card">
+  <h3>Mon Dec 14 <span class="tag">D4 20%</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/4-prompt-engineering/4-4-validation-retry-loops">4.4 Validation, Retry, and Feedback Loops</a>: retries must include the specific validation error. If the source document contradicts itself, don't keep retrying or pick a value silently. Pydantic still earns its place.</li>
+    <li><a href="https://aicertguides.com/learn/4-prompt-engineering/4-5-batch-processing">4.5 Batch Processing</a>: batch is for workflows where nothing blocks on the result. It has no latency guarantee, and it's wrong for anything that needs your own tool mid-request.</li>
+    <li><a href="https://aicertguides.com/learn/4-prompt-engineering/4-6-multi-pass-review">4.6 Multi-Instance and Multi-Pass Review</a>: review large changes in passes. Use an independent reviewer. A bigger context window doesn't fix attention dilution.</li>
+  </ul>
+  <p class="time">Focus question: when is the batch processing answer wrong, even though it's cheaper?</p>
+</div>
+
+<div class="card">
+  <h3>Tue Dec 15 <span class="tag">D5 15%</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/5-context-management/5-1-context-window-management">5.1 Context Window Management</a>: progressive summarisation is unsafe for transactional data. Keep important details, and remember "lost in the middle" isn't fixed by telling the model to pay attention.</li>
+    <li><a href="https://aicertguides.com/learn/5-context-management/5-2-escalation-ambiguity">5.2 Escalation and Ambiguity</a>: honour explicit human requests first. Self-reported confidence is not a reliable escalation signal. Ambiguous matches need a question, not a guess from the most recent record.</li>
+    <li><a href="https://aicertguides.com/learn/5-context-management/5-3-error-propagation">5.3 Error Propagation</a>: a timeout must not come back as a successful empty result. One failed subagent shouldn't kill the whole pipeline.</li>
+  </ul>
+  <p class="time">Focus question: a subagent times out. What does the coordinator receive, and does the pipeline continue?</p>
+</div>
+
+<div class="card">
+  <h3>Wed Dec 16 <span class="tag">D5 15%</span></h3>
+  <ul>
+    <li><a href="https://aicertguides.com/learn/5-context-management/5-4-codebase-exploration">5.4 Codebase Exploration and Context Degradation</a>: a bigger window doesn't fix degradation. Save state before restarting, and use <code>/compact</code> before you hit the limit, not only when you're at it.</li>
+    <li><a href="https://aicertguides.com/learn/5-context-management/5-5-human-review-calibration">5.5 Human Review and Confidence Calibration</a>: aggregate accuracy hides the failures that matter. Use stratified sampling and calibrate confidence before you route on it.</li>
+    <li><a href="https://aicertguides.com/learn/5-context-management/5-6-information-provenance">5.6 Information Provenance</a>: conflicting sources need claim-source mappings preserved. Different numbers from different sources are not always a contradiction.</li>
+  </ul>
+  <p class="time">Focus question: 97% accuracy on the extractions. Does that justify removing human review?</p>
+</div>
+
+<h2>Final days</h2>
+
+<div class="card">
+  <h3>Thu Dec 17 <span class="tag">Mock</span></h3>
+  <ul>
+    <li>Take mock exam 1 (60 questions, 120 minutes) under timed conditions, on the AI Cert Guides mock page.</li>
+    <li>Score it by domain. For every wrong answer, reread the matching lesson's Exam Trap section and write down which trap you fell for.</li>
+  </ul>
+  <p class="time">Only new material you need: the lesson for any domain you scored under 80% on.</p>
+</div>
+
+<div class="card">
+  <h3>Fri Dec 18 <span class="tag">Review</span></h3>
+  <ul>
+    <li>No new lessons. Reread the Exam Trap sections for your two weakest domains, and redo the focus questions from those lessons.</li>
+    <li>Optional: mock exam 2 in the morning, with the same review afterwards. Stop early and rest.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Sat Dec 19 <span class="tag">Exam</span></h3>
+  <ul>
+    <li>Exam day. Pass mark is 720 on a 1,000-point scale, per the exam guide.</li>
+  </ul>
+</div>
+
+</body>
+</html>
