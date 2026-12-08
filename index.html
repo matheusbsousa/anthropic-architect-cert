@@ -387,6 +387,7 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
           <button class="btn" id="viewMap" data-view="map" type="button">Plan map</button>
           <button class="btn" id="viewOv" data-view="ov" type="button">Overview</button>
           <button class="btn" id="viewSum" data-view="sum" type="button">Summaries</button>
+          <button class="btn" id="viewLinks" data-view="links" type="button">Links</button>
         </div>
       </div>
     </div>
@@ -1644,6 +1645,66 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
 
     <p class="secnote">Days 17 to 19 have no new lessons: mock exam, final review and exam day.</p>
   </section>
+
+  <section class="view" id="view-links" hidden>
+    <div class="vhead"><div><h2>Practice links</h2><p>Outside resources for this exam. Start with the study days, then use these to test yourself.</p></div><button class="btn" type="button" data-view="day">&larr; Back to study day</button></div>
+
+    <article class="block">
+      <div class="kicker">Practice questions and mock exam</div>
+      <h3>CertSafari</h3>
+      <ul class="notes">
+        <li>435 exam-style questions, quiz by topic or random mix, plus a 60-question, 120-minute simulated exam.</li>
+        <li>35 free sample questions with answers, no account needed to read them.</li>
+        <li>Not affiliated with Anthropic.</li>
+      </ul>
+      <p class="lbl">Start using it</p>
+      <p>After the first domain (Day 7 to 8). Do one topic quiz at a time, and read the answer for every miss.</p>
+      <p style="margin:12px 0 0"><a class="lessonlink" href="https://www.certsafari.com/anthropic/claude-certified-architect-foundations" target="_blank" rel="noopener">Open CertSafari &rarr;</a></p>
+    </article>
+
+    <article class="block">
+      <div class="kicker">Practice questions, study notes and mock exam</div>
+      <h3>Remotely CCA practice simulator</h3>
+      <ul class="notes">
+        <li>579 practice questions covering 30 task statements, with explanations.</li>
+        <li>14 study notes and cheat sheets. Read the cheat sheet and decision rules first.</li>
+        <li>Timed mock of 60 questions in 120 minutes, weighted like the exam (27/18/20/20/15%).</li>
+        <li>Free and browser-based. Community-sourced questions, not from the real exam.</li>
+      </ul>
+      <p class="lbl">Start using it</p>
+      <p>From Day 9 onward, practise one domain at a time after its lessons. Save the timed mock for Day 17. Progress is stored only in this browser.</p>
+      <p style="margin:12px 0 0"><a class="lessonlink" href="https://cca.remotely.works/practice/" target="_blank" rel="noopener">Open the Remotely simulator &rarr;</a></p>
+    </article>
+
+    <article class="block">
+      <div class="kicker">Practice questions and mock exam</div>
+      <h3>CyberSkill CCAF practice</h3>
+      <ul class="notes">
+        <li>Learn mode (untimed, feedback after each answer) and practice sets, both free.</li>
+        <li>Timed mock: 60 questions in 120 minutes, auto-submits.</li>
+        <li>Every answer has an explanation. Eight sample questions with answers are on a separate page.</li>
+        <li>Not affiliated with Anthropic. Some features need a paid supporter plan.</li>
+      </ul>
+      <p class="lbl">Start using it</p>
+      <p>Use Learn mode straight after each day's lessons. Use the timed mock on Day 17 to check your timing.</p>
+      <p style="margin:12px 0 0"><a class="lessonlink" href="https://practice.cyberskill.world/practice/ccaf" target="_blank" rel="noopener">Open CyberSkill practice &rarr;</a></p>
+    </article>
+
+    <article class="block">
+      <div class="kicker">Written study guide (no questions)</div>
+      <h3>claude-architect-exam-guide (GitHub)</h3>
+      <ul class="notes">
+        <li>A community study guide covering 11 areas, from API basics to multi-agent patterns and Claude Code workflows.</li>
+        <li>Each section has "What to Know" and "Common Pitfalls".</li>
+        <li>Licensed CC BY 4.0. Community-made, not affiliated with Anthropic.</li>
+      </ul>
+      <p class="lbl">Start using it</p>
+      <p>Read it alongside the lessons from Day 7. Use the Common Pitfalls sections before the Day 17 mock, since they list the mistakes most people make.</p>
+      <p style="margin:12px 0 0"><a class="lessonlink" href="https://github.com/daronyondem/claude-architect-exam-guide" target="_blank" rel="noopener">Open the GitHub repository &rarr;</a></p>
+    </article>
+
+    <p class="secnote">Questions from these sites are community-sourced. If one disagrees with the official exam guide, follow the guide.</p>
+  </section>
 </div>
 
 <script>
@@ -1713,6 +1774,7 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
     document.getElementById('view-map').hidden = v !== 'map';
     document.getElementById('view-ov').hidden = v !== 'ov';
     document.getElementById('view-sum').hidden = v !== 'sum';
+    document.getElementById('view-links').hidden = v !== 'links';
     document.querySelectorAll('.nav .btn[data-view]').forEach(function(b) {
       b.classList.toggle('primary', b.getAttribute('data-view') === v);
     });
