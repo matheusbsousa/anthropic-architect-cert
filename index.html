@@ -368,6 +368,20 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
 .sumday .block code{font-size:.84em}
 .sumday .trap{margin:12px 0 4px;padding:10px 14px;background:#faf1ec;border:1px solid #e9b9a6;border-left:5px solid var(--orange);border-radius:10px;font-size:15.5px;line-height:1.5}
 .sumday .trap b{display:block;font-family:var(--head);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#9a4a2f;margin-bottom:2px}
+.sq{margin-top:18px;padding-top:16px;border-top:1px solid var(--pale)}
+.sq:first-of-type{border-top:0;margin-top:12px}
+.sq .qmeta{font-family:var(--head);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6f6d66;margin:0}
+.sq .qstem{margin:6px 0 10px;font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:baseline;text-align:left;width:100%;background:#fcfbf8;border:1px solid var(--pale);border-radius:12px;padding:10px 14px;font:inherit;color:var(--dark);cursor:pointer}
+.opt b{font-family:var(--head);color:var(--orange)}
+.opt:hover:not(:disabled){border-color:var(--mid)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--green);background:#f1f4ec}
+.opt.wrong{border-color:var(--orange);background:#fbeee9}
+.qres{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f7f6f1}
+.qres .verdict{font-family:var(--head);font-weight:600;margin:0 0 4px}
+.score{font-family:var(--head);font-weight:500;margin:10px 0 0}
 </style>
 </head>
 <body data-pane="day">
@@ -387,6 +401,7 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
           <button class="btn" id="viewMap" data-view="map" type="button">Plan map</button>
           <button class="btn" id="viewOv" data-view="ov" type="button">Overview</button>
           <button class="btn" id="viewSum" data-view="sum" type="button">Summaries</button>
+          <button class="btn" id="viewExams" data-view="exams" type="button">Exams</button>
           <button class="btn" id="viewLinks" data-view="links" type="button">Links</button>
         </div>
       </div>
@@ -598,6 +613,16 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
   <details class="dd"><summary>Most files are unchanged since the session was paused, and the earlier results are still valid. What do you do?</summary>
     <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Resume the session. Most prior context is still valid, so there is no need to start over.</p></div></div></details></div>
   </details>
+</article><article class="block" data-k="9:cp1">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-9-cp1" data-k="9:cp1" aria-label="Mark done: Checkpoint 1, closed-book domain 1 prompts">
+    <div>
+      <div class="kicker">Checkpoint 1 <span class="chip d1">D1</span></div>
+      <h4><label for="c-9-cp1" style="cursor:pointer">Checkpoint 1: domain 1 prompts, closed book</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>Answer 10 written prompts in 30 minutes, then check them against the guide in 15.</li><li>Pass: 8 of 10. Below that, spend 30 minutes on those task statements before new material.</li></ul>
+  <p style="margin:12px 0 0"><button class="btn" type="button" data-view="exams">Open the prompts on the Exams page &rarr;</button></p>
 </article><article class="block" data-k="9:2-1">
   <div class="bhead">
     <input class="check" type="checkbox" id="c-9-2_1" data-k="9:2-1" aria-label="Mark done: 2.1 Tool Interface Design">
@@ -721,6 +746,17 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
   <details class="dd"><summary>Edit fails because the old string appears more than once in the file. What is the fallback?</summary>
     <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>Read + Write. Edit needs a unique match, so when it is not unique, read the file and write the change.</p></div></div></details></div>
   </details>
+</article>
+<article class="block" data-k="10:cp2">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-10-cp2" data-k="10:cp2" aria-label="Mark done: Checkpoint 2, closed-book domains 1 and 2 prompts">
+    <div>
+      <div class="kicker">Checkpoint 2 <span class="chip d2">D1 and D2</span></div>
+      <h4><label for="c-10-cp2" style="cursor:pointer">Checkpoint 2: domains 1 and 2 prompts, closed book</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>25 minutes, written. Target 80%.</li><li>Check against the guide, then log every miss.</li></ul>
+  <p style="margin:12px 0 0"><button class="btn" type="button" data-view="exams">Open the prompts on the Exams page &rarr;</button></p>
 </article>
 </section>
 <section class="dayview" data-d="11" hidden>
@@ -1030,6 +1066,17 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
     <div class="in"><details class="dd" style="margin-top:6px"><summary>Show answer</summary><div class="in"><div class="answer"><p>The session keeps its own reasoning, so it tends to confirm its own choices. A separate instance reviews without that bias.</p></div></div></details></div>
   </details>
 </article>
+<article class="block" data-k="14:cp3">
+  <div class="bhead">
+    <input class="check" type="checkbox" id="c-14-cp3" data-k="14:cp3" aria-label="Mark done: Checkpoint 3, domain 3 and 4 prompts and diagnostic">
+    <div>
+      <div class="kicker">Checkpoint 3 <span class="chip d4">D3 and D4</span></div>
+      <h4><label for="c-14-cp3" style="cursor:pointer">Checkpoint 3: domain 3 and 4 prompts, then a diagnostic</label></h4>
+    </div>
+  </div>
+  <ul class="notes"><li>20 minutes: 8 written prompts each for domains 3 and 4, answered from memory.</li><li>15 minutes: a 25-question diagnostic. Target 80% overall, and no domain under 70%.</li></ul>
+  <p style="margin:12px 0 0"><button class="btn" type="button" data-view="exams">Open the checkpoint rules &rarr;</button></p>
+</article>
 </section>
 <section class="dayview" data-d="15" hidden>
   <div class="dayhead">
@@ -1199,7 +1246,7 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
       <h4><label for="c-17-m1" style="cursor:pointer">Take mock exam 1 (60 questions, 120 minutes), timed</label></h4>
     </div>
   </div>
-  <ul class="notes"><li>Use the AI Cert Guides mock exam page, under exam conditions.</li><li>Score it by domain.</li></ul>
+  <ul class="notes"><li>Use CertSafari&#x27;s 60-question simulated exam (see Links), under exam conditions: one sitting, no notes, no lookups.</li><li>Score it by domain. Rules and pacing are on the Exams page.</li></ul>
 </article><article class="block" data-k="17:m2">
   <div class="bhead">
     <input class="check" type="checkbox" id="c-17-m2" data-k="17:m2" aria-label="Mark done: Review every wrong answer">
@@ -1808,6 +1855,130 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
     <p class="secnote">Days 17 to 19 have no new lessons: mock exam, final review and exam day.</p>
   </section>
 
+  <section class="view" id="view-exams" hidden>
+    <div class="vhead"><div><h2>Mock exams and checkpoints</h2><p>Sample exam questions, the three checkpoints, and the rules for timed practice. Practice scores are directional; practice banks are unofficial and not calibrated to the live exam.</p></div><button class="btn" type="button" data-view="day">&larr; Back to study day</button></div>
+
+    <article class="block">
+      <div class="kicker">Read first</div>
+      <h3>Targets and how to use this page</h3>
+      <ul class="notes">
+        <li>Target on any practice set: at least 80% overall, with no domain under 70%.</li>
+        <li>The pass mark is 720 on a 1,000-point scale. This is not checked against the official guide, and scaled scores do not map exactly to percent correct, so keep a cushion.</li>
+        <li>Log every miss with its task statement, and say why the right answer wins.</li>
+        <li>If a checkpoint is below target, add that domain's recall prompts to the next day and drop that day's stretch items.</li>
+      </ul>
+    </article>
+
+    <article class="block" id="sampleQuiz">
+      <div class="kicker">Sample questions</div>
+      <h3>12 sample questions from the exam guide</h3>
+      <p>Pick one answer per question. The result and the rationale appear straight away. Answer in your head first, then check.</p>
+      <p class="score">Correct: <span id="sqScore">0</span> of 12 &middot; Answered: <span id="sqAnswered">0</span> of 12 &middot; <button class="btn" type="button" id="sqReset">Reset</button></p>
+      <div class="sq" data-ans="A"><p class="qmeta">Question 1 &middot; Customer Support Resolution Agent</p><p class="qstem">Production data shows that in 12% of cases, your agent skips get_customer entirely and calls lookup_order using only the customer's stated name, occasionally leading to misidentified accounts and incorrect refunds. What change would most effectively address this reliability issue?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Add a programmatic prerequisite that blocks lookup_order and process_refund calls until get_customer has returned a verified customer ID.</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Enhance the system prompt to state that customer verification via get_customer is mandatory before any order operations.</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Add few-shot examples showing the agent always calling get_customer first, even when customers volunteer order details.</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Implement a routing classifier that analyzes each request and enables only the subset of tools appropriate for that request type.</span></button></div><div class="qres" hidden><p class="verdict"></p><p>When a specific tool sequence is required for critical business logic (like verifying customer identity before processing refunds), programmatic enforcement provides deterministic guarantees that prompt-based approaches cannot. Options B and C rely on probabilistic LLM compliance, which is insufficient when errors have financial consequences. Option D addresses tool availability rather than tool ordering, which is not the actual problem.</p></div></div><div class="sq" data-ans="B"><p class="qmeta">Question 2 &middot; Customer Support Resolution Agent</p><p class="qstem">Production logs show the agent frequently calls get_customer when users ask about orders (e.g., "check my order #12345"), instead of calling lookup_order. Both tools have minimal descriptions ("Retrieves customer information" / "Retrieves order details") and accept similar identifier formats. What's the most effective first step to improve tool selection reliability?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Add few-shot examples to the system prompt demonstrating correct tool selection patterns, with 5-8 examples showing order-related queries routing to lookup_order.</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Expand each tool's description to include input formats it handles, example queries, edge cases, and boundaries explaining when to use it versus similar tools.</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Implement a routing layer that parses user input before each turn and pre-selects the appropriate tool based on detected keywords and identifier patterns.</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Consolidate both tools into a single lookup_entity tool that accepts any identifier and internally determines which backend to query.</span></button></div><div class="qres" hidden><p class="verdict"></p><p>Tool descriptions are the primary mechanism LLMs use for tool selection. When descriptions are minimal, models lack the context to differentiate between similar tools. Option B directly addresses this root cause with a low-effort, high-leverage fix. Few-shot examples (A) add token overhead without fixing the underlying issue. A routing layer (C) is over-engineered and bypasses the LLM's natural language understanding. Consolidating tools (D) is a valid architectural choice but requires more effort than a "first step" warrants when the immediate problem is inadequate descriptions.</p></div></div><div class="sq" data-ans="A"><p class="qmeta">Question 3 &middot; Customer Support Resolution Agent</p><p class="qstem">Your agent achieves 55% first-contact resolution, well below the 80% target. Logs show it escalates straightforward cases (standard damage replacements with photo evidence) while attempting to autonomously handle complex situations requiring policy exceptions. What's the most effective way to improve escalation calibration?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Add explicit escalation criteria to your system prompt with few-shot examples demonstrating when to escalate versus resolve autonomously.</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Have the agent self-report a confidence score (1-10) before each response and automatically route requests to humans when confidence falls below a threshold.</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Deploy a separate classifier model trained on historical tickets to predict which requests need escalation before the main agent begins processing.</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Implement sentiment analysis to detect customer frustration levels and automatically escalate when negative sentiment exceeds a threshold.</span></button></div><div class="qres" hidden><p class="verdict"></p><p>Adding explicit escalation criteria with few-shot examples directly addresses the root cause: unclear decision boundaries. This is the proportionate first response before adding infrastructure. Option B fails because LLM self-reported confidence is poorly calibrated—the agent is already incorrectly confident on hard cases. Option C is over-engineered, requiring labeled data and ML infrastructure when prompt optimization hasn't been tried. Option D solves a different problem entirely; sentiment doesn't correlate with case complexity, which is the actual issue.</p></div></div><div class="sq" data-ans="A"><p class="qmeta">Question 4 &middot; Code Generation with Claude Code</p><p class="qstem">You want to create a custom /review slash command that runs your team's standard code review checklist. This command should be available to every developer when they clone or pull the repository. Where should you create this command file?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>In the .claude/commands/ directory in the project repository</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>In ~/.claude/commands/ in each developer's home directory</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>In the CLAUDE.md file at the project root</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>In a .claude/config.json file with a commands array</span></button></div><div class="qres" hidden><p class="verdict"></p><p>Project-scoped custom slash commands should be stored in the .claude/commands/ directory within the repository. These commands are version-controlled and automatically available to all developers when they clone or pull the repo. Option B (~/.claude/commands/) is for personal commands that aren't shared via version control. Option C (CLAUDE.md) is for project instructions and context, not command definitions. Option D describes a configuration mechanism that doesn't exist in Claude Code.</p></div></div><div class="sq" data-ans="A"><p class="qmeta">Question 5 &middot; Code Generation with Claude Code</p><p class="qstem">You've been assigned to restructure the team's monolithic application into microservices. This will involve changes across dozens of files and requires decisions about service boundaries and module dependencies. Which approach should you take?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Enter plan mode to explore the codebase, understand dependencies, and design an implementation approach before making changes.</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Start with direct execution and make changes incrementally, letting the implementation reveal the natural service boundaries.</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Use direct execution with comprehensive upfront instructions detailing exactly how each service should be structured.</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Begin in direct execution mode and only switch to plan mode if you encounter unexpected complexity during implementation.</span></button></div><div class="qres" hidden><p class="verdict"></p><p>Plan mode is designed for complex tasks involving large-scale changes, multiple valid approaches, and architectural decisions—exactly what monolith-to-microservices restructuring requires. It enables safe codebase exploration and design before committing to changes. Option B risks costly rework when dependencies are discovered late. Option C assumes you already know the right structure without exploring the code. Option D ignores that the complexity is already stated in the requirements, not something that might emerge later.</p></div></div><div class="sq" data-ans="A"><p class="qmeta">Question 6 &middot; Code Generation with Claude Code</p><p class="qstem">Your codebase has distinct areas with different coding conventions: React components use functional style with hooks, API handlers use async/await with specific error handling, and database models follow a repository pattern. Test files are spread throughout the codebase alongside the code they test (e.g., Button.test.tsx next to Button.tsx), and you want all tests to follow the same conventions regardless of location. What's the most maintainable way to ensure Claude automatically applies the correct conventions when generating code?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Create rule files in .claude/rules/ with YAML frontmatter specifying glob patterns to conditionally apply conventions based on file paths</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Consolidate all conventions in the root CLAUDE.md file under headers for each area, relying on Claude to infer which section applies</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Create skills in .claude/skills/ for each code type that include the relevant conventions in their SKILL.md files</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Place a separate CLAUDE.md file in each subdirectory containing that area's specific conventions</span></button></div><div class="qres" hidden><p class="verdict"></p><p>Option A is correct because .claude/rules/ with glob patterns (e.g., **/*.test.tsx) allows conventions to be automatically applied based on file paths regardless of directory location, essential for test files spread throughout the codebase. Option B relies on inference rather than explicit matching, making it unreliable. Option C requires manual skill invocation or relies on Claude choosing to load them, contradicting the need for deterministic "automatic" application based on file paths. Option D can't easily handle files spread across many directories since CLAUDE.md files are directory-bound.</p></div></div><div class="sq" data-ans="B"><p class="qmeta">Question 7 &middot; Multi-Agent Research System</p><p class="qstem">After running the system on the topic "impact of AI on creative industries," you observe that each subagent completes successfully: the web search agent finds relevant articles, the document analysis agent summarizes papers correctly, and the synthesis agent produces coherent output. However, the final reports cover only visual arts, completely missing music, writing, and film production. When you examine the coordinator's logs, you see it decomposed the topic into three subtasks: "AI in digital art creation," "AI in graphic design," and "AI in photography." What is the most likely root cause?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>The synthesis agent lacks instructions for identifying coverage gaps in the findings it receives from other agents.</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>The coordinator agent's task decomposition is too narrow, resulting in subagent assignments that don't cover all relevant domains of the topic.</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>The web search agent's queries are not comprehensive enough and need to be expanded to cover more creative industry sectors.</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>The document analysis agent is filtering out sources related to non-visual creative industries due to overly restrictive relevance criteria.</span></button></div><div class="qres" hidden><p class="verdict"></p><p>The coordinator's logs reveal the root cause directly: it decomposed "creative industries" into only visual arts subtasks (digital art, graphic design, photography), completely omitting music, writing, and film. The subagents executed their assigned tasks correctly—the problem is what they were assigned. Options A, C, and D incorrectly blame downstream agents that are working correctly within their assigned scope.</p></div></div><div class="sq" data-ans="A"><p class="qmeta">Question 8 &middot; Multi-Agent Research System</p><p class="qstem">The web search subagent times out while researching a complex topic. You need to design how this failure information flows back to the coordinator agent. Which error propagation approach best enables intelligent recovery?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Return structured error context to the coordinator including the failure type, the attempted query, any partial results, and potential alternative approaches.</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Implement automatic retry logic with exponential backoff within the subagent, returning a generic "search unavailable" status only after all retries are exhausted.</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Catch the timeout within the subagent and return an empty result set marked as successful.</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Propagate the timeout exception directly to a top-level handler that terminates the entire research workflow.</span></button></div><div class="qres" hidden><p class="verdict"></p><p>Structured error context gives the coordinator the information it needs to make intelligent recovery decisions—whether to retry with a modified query, try an alternative approach, or proceed with partial results. Option B's generic status hides valuable context from the coordinator, preventing informed decisions. Option C suppresses the error by marking failure as success, which prevents any recovery and risks incomplete research outputs. Option D terminates the entire workflow unnecessarily when recovery strategies could succeed.</p></div></div><div class="sq" data-ans="A"><p class="qmeta">Question 9 &middot; Multi-Agent Research System</p><p class="qstem">During testing, you observe that the synthesis agent frequently needs to verify specific claims while combining findings. Currently, when verification is needed, the synthesis agent returns control to the coordinator, which invokes the web search agent, then re-invokes synthesis with results. This adds 2-3 round trips per task and increases latency by 40%. Your evaluation shows that 85% of these verifications are simple fact-checks (dates, names, statistics) while 15% require deeper investigation. What's the most effective approach to reduce overhead while maintaining system reliability?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Give the synthesis agent a scoped verify_fact tool for simple lookups, while complex verifications continue delegating to the web search agent through the coordinator.</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Have the synthesis agent accumulate all verification needs and return them as a batch to the coordinator at the end of its pass, which then sends them all to the web search agent at once.</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Give the synthesis agent access to all web search tools so it can handle any verification need directly without round-trips through the coordinator.</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Have the web search agent proactively cache extra context around each source during initial research, anticipating what the synthesis agent might need to verify.</span></button></div><div class="qres" hidden><p class="verdict"></p><p>Option A applies the principle of least privilege by giving the synthesis agent only what it needs for the 85% common case (simple fact verification) while preserving the existing coordination pattern for complex cases. Option B's batching approach creates blocking dependencies since synthesis steps may depend on earlier verified facts. Option C over-provisions the synthesis agent, violating separation of concerns. Option D relies on speculative caching that cannot reliably predict what the synthesis agent will need to verify.</p></div></div><div class="sq" data-ans="A"><p class="qmeta">Question 10 &middot; Claude Code for Continuous Integration</p><p class="qstem">Your pipeline script runs claude "Analyze this pull request for security issues" but the job hangs indefinitely. Logs indicate Claude Code is waiting for interactive input. What's the correct approach to run Claude Code in an automated pipeline?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Add the -p flag: claude -p "Analyze this pull request for security issues"</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Set the environment variable CLAUDE_HEADLESS=true before running the command</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Redirect stdin from /dev/null: claude "Analyze this pull request for security issues" &lt; /dev/null</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Add the --batch flag: claude --batch "Analyze this pull request for security issues"</span></button></div><div class="qres" hidden><p class="verdict"></p><p>The -p (or --print) flag is the documented way to run Claude Code in non-interactive mode. It processes the prompt, outputs the result to stdout, and exits without waiting for user input—exactly what CI/CD pipelines require. The other options reference non-existent features (CLAUDE_HEADLESS environment variable, --batch flag) or use Unix workarounds that don't properly address Claude Code's command syntax.</p></div></div><div class="sq" data-ans="A"><p class="qmeta">Question 11 &middot; Claude Code for Continuous Integration</p><p class="qstem">Your team wants to reduce API costs for automated analysis. Currently, real-time Claude calls power two workflows: (1) a blocking pre-merge check that must complete before developers can merge, and (2) a technical debt report generated overnight for review the next morning. Your manager proposes switching both to the Message Batches API for its 50% cost savings. How should you evaluate this proposal?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Use batch processing for the technical debt reports only; keep real-time calls for pre-merge checks.</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Switch both workflows to batch processing with status polling to check for completion.</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Keep real-time calls for both workflows to avoid batch result ordering issues.</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Switch both to batch processing with a timeout fallback to real-time if batches take too long.</span></button></div><div class="qres" hidden><p class="verdict"></p><p>The Message Batches API offers 50% cost savings but has processing times up to 24 hours with no guaranteed latency SLA. This makes it unsuitable for blocking pre-merge checks where developers wait for results, but ideal for overnight batch jobs like technical debt reports. Option B is wrong because relying on "often faster" completion isn't acceptable for blocking workflows. Option C reflects a misconception—batch results can be correlated using custom_id fields. Option D adds unnecessary complexity when the simpler solution is matching each API to its appropriate use case.</p></div></div><div class="sq" data-ans="A"><p class="qmeta">Question 12 &middot; Claude Code for Continuous Integration</p><p class="qstem">A pull request modifies 14 files across the stock tracking module. Your single-pass review analyzing all files together produces inconsistent results: detailed feedback for some files but superficial comments for others, obvious bugs missed, and contradictory feedback—flagging a pattern as problematic in one file while approving identical code elsewhere in the same PR. How should you restructure the review?</p><div class="opts"><button class="opt" type="button" data-v="A"><b>A</b><span>Split into focused passes: analyze each file individually for local issues, then run a separate integration-focused pass examining cross-file data flow.</span></button><button class="opt" type="button" data-v="B"><b>B</b><span>Require developers to split large PRs into smaller submissions of 3-4 files before the automated review runs.</span></button><button class="opt" type="button" data-v="C"><b>C</b><span>Switch to a higher-tier model with a larger context window to give all 14 files adequate attention in one pass.</span></button><button class="opt" type="button" data-v="D"><b>D</b><span>Run three independent review passes on the full PR and only flag issues that appear in at least two of the three runs.</span></button></div><div class="qres" hidden><p class="verdict"></p><p>Splitting reviews into focused passes directly addresses the root cause: attention dilution when processing many files at once. File-by-file analysis ensures consistent depth, while a separate integration pass catches cross-file issues. Option B shifts burden to developers without improving the system. Option C misunderstands that larger context windows don't solve attention quality issues. Option D would actually suppress detection of real bugs by requiring consensus on issues that may only be caught intermittently.</p></div></div>
+    </article>
+
+    <article class="block">
+      <div class="kicker">Checkpoints</div>
+      <h3>Closed-book written checkpoints</h3>
+      <p>Write each answer on paper, then open the guide to check it. Do not look anything up while you write.</p>
+      <p class="lbl">Checkpoint 1 &middot; Wed Dec 9, after lesson 1-7</p>
+      <ol class="notes">
+        <li>Loop continue and stop conditions, and three anti-patterns.</li>
+        <li>Why subagents do not see the coordinator's history, and the fix.</li>
+        <li>What must allowedTools contain, and how to run subagents in parallel.</li>
+        <li>Why hub and spoke.</li>
+        <li>Hooks vs prompts, with two examples.</li>
+        <li>Handoff summary fields.</li>
+        <li>Chaining vs dynamic decomposition, one example each.</li>
+        <li>Why per-file passes plus an integration pass.</li>
+        <li>Resume, fork_session, or a fresh summary when tool results are stale.</li>
+        <li>Symptoms and fix for a too narrow coordinator decomposition.</li>
+      </ol>
+      <p><b>Time:</b> 30 minutes to answer, then 15 minutes to check. <b>Pass:</b> 8 of 10. If you miss 3 or more, spend 30 minutes on those task statements before new material.</p>
+
+      <p class="lbl">Checkpoint 2 &middot; Thu Dec 10, after lesson 2-5</p>
+      <ul class="notes">
+        <li>Domain 1: hooks vs prompts, the handoff fields, resume vs fork.</li>
+        <li>Domain 2: rewrite a two-line tool description.</li>
+        <li>Domain 2: list the four error classes and which are retryable.</li>
+        <li>Domain 2: project vs user MCP scope.</li>
+        <li>Domain 2: when to use tool_choice any vs forced.</li>
+        <li>Domain 2: why scoped tools.</li>
+      </ul>
+      <p><b>Time:</b> 25 minutes. <b>Target:</b> 80%.</p>
+
+      <p class="lbl">Checkpoint 3 &middot; Mon Dec 14, after lesson 4-6</p>
+      <ul class="notes">
+        <li>Write 8 prompts for domain 3 and 8 for domain 4 from the task statements, then answer them from memory in 20 minutes.</li>
+        <li>Then take a 25-question diagnostic in 15 minutes. Claude Certification Guides (C1) offers one; see the Links view.</li>
+        <li>Review for 15 minutes, then log every miss.</li>
+      </ul>
+      <p><b>Target:</b> 80% overall, and no domain under 70%.</p>
+    </article>
+
+    <article class="block">
+      <div class="kicker">Timed practice</div>
+      <h3>Full timed mock exam</h3>
+      <ul class="notes">
+        <li>60 questions in 120 minutes, in one sitting, with no notes, no pauses, and no lookups.</li>
+        <li>Use the desk and setup you will use on exam day.</li>
+        <li>Pace: about 80 to 85 minutes for a first pass. Flag anything unsure and move on. Keep about 30 minutes to return to flagged items.</li>
+        <li>Score by domain, then do not review the same day. Review the next day, using the rules above.</li>
+        <li>Do not reuse the sample questions or the checkpoint prompts for the timed run. You have already seen them.</li>
+      </ul>
+      <p class="lbl">Sources</p>
+      <ul class="notes">
+        <li>CertSafari: a 60-question, 120-minute simulated exam (see Links).</li>
+        <li>Claude Certification Guides (C1): 60-question timed mocks, paid, price not verified.</li>
+        <li>quizmill (free): 10, 20 or 30 minute readiness checks. It was built from exam guide v1.0, so recheck anything that conflicts with v1.1.</li>
+      </ul>
+      <p style="margin:12px 0 0"><button class="btn primary" type="button" data-view="links">Open Practice links &rarr;</button></p>
+    </article>
+  </section>
+
+  <script>
+  (function() {
+    var quiz = document.getElementById('sampleQuiz');
+    if (!quiz) return;
+    var items = quiz.querySelectorAll('.sq');
+    var score = 0, answered = 0;
+    var scoreEl = document.getElementById('sqScore');
+    var ansEl = document.getElementById('sqAnswered');
+    function paint() { scoreEl.textContent = score; ansEl.textContent = answered; }
+    items.forEach(function(q) {
+      var correct = q.getAttribute('data-ans');
+      q.querySelectorAll('.opt').forEach(function(b) {
+        b.addEventListener('click', function() {
+          if (q.classList.contains('answered')) return;
+          q.classList.add('answered');
+          answered++;
+          var pick = b.getAttribute('data-v');
+          var ok = pick === correct;
+          if (ok) score++;
+          q.querySelectorAll('.opt').forEach(function(o) {
+            o.disabled = true;
+            var v = o.getAttribute('data-v');
+            if (v === correct) o.classList.add('right');
+            else if (v === pick) o.classList.add('wrong');
+          });
+          var res = q.querySelector('.qres');
+          res.querySelector('.verdict').textContent = ok ? 'Correct.' : 'Not quite. The answer is ' + correct + '.';
+          res.hidden = false;
+          paint();
+        });
+      });
+    });
+    document.getElementById('sqReset').addEventListener('click', function() {
+      score = 0; answered = 0; paint();
+      items.forEach(function(q) {
+        q.classList.remove('answered');
+        q.querySelectorAll('.opt').forEach(function(o) { o.disabled = false; o.classList.remove('right', 'wrong'); });
+        q.querySelector('.qres').hidden = true;
+      });
+    });
+  })();
+  </script>
+
   <section class="view" id="view-links" hidden>
     <div class="vhead"><div><h2>Practice links</h2><p>Outside resources for this exam. Start with the study days, then use these to test yourself.</p></div><button class="btn" type="button" data-view="day">&larr; Back to study day</button></div>
 
@@ -1937,6 +2108,7 @@ details.expl>summary span{font-weight:500;color:#6f6d66;font-size:12.5px}
     document.getElementById('view-ov').hidden = v !== 'ov';
     document.getElementById('view-sum').hidden = v !== 'sum';
     document.getElementById('view-links').hidden = v !== 'links';
+    document.getElementById('view-exams').hidden = v !== 'exams';
     document.querySelectorAll('.nav .btn[data-view]').forEach(function(b) {
       b.classList.toggle('primary', b.getAttribute('data-view') === v);
     });
